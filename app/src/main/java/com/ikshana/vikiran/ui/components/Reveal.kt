@@ -31,8 +31,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Smartphone
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -62,11 +64,11 @@ import androidx.compose.ui.unit.sp
 import com.ikshana.vikiran.R
 import com.ikshana.vikiran.domain.DashboardState
 import com.ikshana.vikiran.domain.ExposureZone
+import com.ikshana.vikiran.ui.theme.HighColor
 import com.ikshana.vikiran.domain.SourceCategory
 import com.ikshana.vikiran.ui.format.formatFccSafeLimitLine
 import com.ikshana.vikiran.ui.format.zoneLabel
 import com.ikshana.vikiran.ui.gaugeFraction
-import com.ikshana.vikiran.ui.theme.HighColor
 import com.ikshana.vikiran.ui.theme.ModerateColor
 import com.ikshana.vikiran.ui.theme.NormalColor
 import kotlinx.coroutines.delay
@@ -482,14 +484,41 @@ fun ResultReveal(
                 Button(onClick = onDetails, modifier = Modifier.fillMaxWidth()) {
                     Text("See details")
                 }
-                androidx.compose.material3.OutlinedButton(
+                OutlinedButton(
                     onClick = onAgain,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(stringResource(R.string.check_again))
                 }
+                if (state.zone != ExposureZone.NORMAL) {
+                    ReportToFccButton(state)
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun ReportToFccButton(state: DashboardState) {
+    var open by remember { mutableStateOf(false) }
+    val overLimit = state.combinedPercent > 100.0
+    if (overLimit) {
+        Button(
+            onClick = { open = true },
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = HighColor,
+                contentColor = Color.White,
+            ),
+        ) { Text("Report to FCC") }
+    } else {
+        OutlinedButton(
+            onClick = { open = true },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("Report to FCC") }
+    }
+    if (open) {
+        FccReportSheet(state = state, onDismiss = { open = false })
     }
 }
 
