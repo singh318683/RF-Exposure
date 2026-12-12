@@ -4,10 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,8 +18,10 @@ import com.ikshana.vikiran.domain.DashboardState
 import com.ikshana.vikiran.domain.ExposureMath
 import com.ikshana.vikiran.domain.ExposureZone
 import com.ikshana.vikiran.ui.ReadingPhase
+import com.ikshana.vikiran.ui.components.PulsingReadingButton
+import com.ikshana.vikiran.ui.components.RadarScan
+import com.ikshana.vikiran.ui.components.ResultReveal
 import com.ikshana.vikiran.ui.components.zoneColor
-import com.ikshana.vikiran.ui.format.zoneLabel
 
 @Composable
 fun DashboardScreen(
@@ -32,7 +31,7 @@ fun DashboardScreen(
     onDetails: () -> Unit,
 ) {
     Column(
-        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -40,19 +39,10 @@ fun DashboardScreen(
             ReadingPhase.IDLE -> {
                 WhatIsThisCard()
                 Disclaimer()
-                Button(
-                    onClick = onGetReading,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(
-                        text = stringResource(R.string.get_my_reading),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(vertical = 8.dp),
-                    )
-                }
+                PulsingReadingButton(onClick = onGetReading)
             }
             ReadingPhase.CHECKING -> {
-                CircularProgressIndicator(modifier = Modifier.padding(top = 24.dp))
+                RadarScan(state)
                 Text(
                     text = stringResource(R.string.checking),
                     style = MaterialTheme.typography.titleLarge,
@@ -62,24 +52,13 @@ fun DashboardScreen(
                 WhatIsThisCard()
             }
             ReadingPhase.READY -> {
-                Text(
-                    text = zoneLabel(state.zone),
-                    style = MaterialTheme.typography.displayLarge,
-                    color = zoneColor(state.zone),
-                    textAlign = TextAlign.Center,
-                )
-                Text(
-                    text = ExposureMath.plainResult(state.combinedPercent),
-                    style = MaterialTheme.typography.titleLarge,
-                    textAlign = TextAlign.Center,
+                ResultReveal(
+                    state = state,
+                    message = ExposureMath.plainResult(state.combinedPercent),
+                    onDetails = onDetails,
+                    onAgain = onGetReading,
                 )
                 Disclaimer()
-                Button(onClick = onDetails, modifier = Modifier.fillMaxWidth()) {
-                    Text("See details")
-                }
-                OutlinedButton(onClick = onGetReading, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.check_again))
-                }
                 WhatIsThisCard()
             }
         }

@@ -1,5 +1,6 @@
 package com.ikshana.vikiran.ui.format
 
+import com.ikshana.vikiran.domain.ExposureMath
 import com.ikshana.vikiran.domain.ExposureZone
 import com.ikshana.vikiran.domain.OwnPhoneEstimate
 import com.ikshana.vikiran.domain.RadioActivity
@@ -8,6 +9,70 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlin.math.abs
+import kotlin.math.roundToInt
+
+/** "2% of the FCC safe limit" for the headline under the zone word. */
+fun formatFccSafeLimitLine(percent: Double): String =
+    "${formatPlainPercent(percent)} of the FCC safe limit"
+
+/**
+ * A short percent for FCC comparisons. Whole numbers stay whole (2% not 2.0%).
+ * Values under 1% keep two decimals so a small reading is not shown as 0%.
+ */
+fun formatPlainPercent(percent: Double): String {
+    val value = if (percent.isNaN()) 0.0 else percent.coerceAtLeast(0.0)
+    val nearest = value.roundToInt().toDouble()
+    val almostWhole = abs(value - nearest) < 0.05
+    return when {
+        value >= 10 && almostWhole -> "${nearest.toInt()}%"
+        value >= 10 -> String.format(Locale.US, "%.1f%%", value)
+        value >= 1 && almostWhole -> "${nearest.toInt()}%"
+        value >= 1 -> String.format(Locale.US, "%.1f%%", value)
+        value == 0.0 -> "0%"
+        value >= 0.01 -> String.format(Locale.US, "%.2f%%", value)
+        else -> String.format(Locale.US, "%.2e%%", value)
+    }
+}
+
+/** W/m² to the mW/cm² unit used in 47 CFR 1.1310. 1 mW/cm² = 10 W/m². */
+fun wattsPerSquareMeterToMilliwattsPerSquareCm(wattsPerSquareMeter: Double): Double =
+    wattsPerSquareMeter / 10.0
+
+fun formatMilliwattsPerSquareCm(milliwattsPerSquareCm: Double): String {
+    val magnitude = abs(milliwattsPerSquareCm)
+    val number = when {
+        magnitude >= 10 -> String.format(Locale.US, "%.1f", milliwattsPerSquareCm)
+        magnitude >= 0.01 -> String.format(Locale.US, "%.2f", milliwattsPerSquareCm)
+        magnitude >= 0.0001 -> String.format(Locale.US, "%.4f", milliwattsPerSquareCm)
+        magnitude == 0.0 -> "0"
+        else -> String.format(Locale.US, "%.2e", milliwattsPerSquareCm)
+    }
+    return "$number mW/cm²"
+}
+
+/** Phone calculated value next to the FCC 1.6 W/kg limit, plus the percent. */
+fun formatPhoneFccComparison(sarWkg: Double, percentOfLimit: Double): String =
+    "${formatSar(sarWkg)} of 1.6 W/kg FCC limit · ${formatPlainPercent(percentOfLimit)}"
+
+/**
+ * Outside signal in mW/cm² next to the FCC general-population limit for that
+ * frequency, the percent, and the band used for the limit.
+ */
+fun formatOutsideFccComparison(
+    powerDensityWattsPerSquareMeter: Double,
+    limitMilliwattsPerSquareCm: Double,
+    percentOfLimit: Double,
+    band: String,
+): String {
+    val value = formatMilliwattsPerSquareCm(
+        wattsPerSquareMeterToMilliwattsPerSquareCm(powerDensityWattsPerSquareMeter),
+    )
+    val limit = formatMilliwattsPerSquareCm(limitMilliwattsPerSquareCm)
+    return "$value of $limit FCC limit · ${formatPlainPercent(percentOfLimit)} · $band"
+}
+
+fun fccOutsideLimitMilliwattsPerSquareCm(frequencyHz: Double): Double? =
+    ExposureMath.fccGeneralPopulationPowerDensityMwPerCm2(frequencyHz)
 
 fun formatPercent(value: Double): String {
     val magnitude = abs(value)

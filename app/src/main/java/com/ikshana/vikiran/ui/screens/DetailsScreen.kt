@@ -27,6 +27,7 @@ import com.ikshana.vikiran.ui.components.SourceRow
 import com.ikshana.vikiran.ui.format.activityTitle
 import com.ikshana.vikiran.ui.format.formatClock
 import com.ikshana.vikiran.ui.format.formatPercent
+import com.ikshana.vikiran.ui.format.formatPhoneFccComparison
 import com.ikshana.vikiran.ui.format.friendlyCategory
 
 @Composable
@@ -65,7 +66,7 @@ fun DetailsScreen(
         }
         Text("Numbers", style = MaterialTheme.typography.titleLarge)
         Text(
-            "Each share is a percent of the US FCC limit. The main screen adds them together.",
+            "FCC limit = the maximum the US safety regulator allows for the general public.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -107,7 +108,7 @@ private fun categoryLine(state: DashboardState, category: SourceCategory, percen
 
 private fun phoneLine(state: DashboardState): String {
     val phone = state.ownPhone
-    val share = "About ${formatPercent(phone.percentOfLimit)} of the FCC limit. ${activityTitle(phone)}."
+    val share = "${formatPhoneFccComparison(phone.estimatedSarWkg, phone.percentOfLimit)} ${activityTitle(phone)}."
     val who = when (phone.sarSource) {
         PhoneSarSource.CATALOG -> "Using the published rating for ${phone.marketingName}."
         PhoneSarSource.USER -> "Using the numbers you saved."

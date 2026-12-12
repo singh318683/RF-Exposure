@@ -13,10 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ikshana.vikiran.domain.RfSource
-import com.ikshana.vikiran.ui.format.formatDensity
+import com.ikshana.vikiran.ui.format.fccOutsideLimitMilliwattsPerSquareCm
 import com.ikshana.vikiran.ui.format.formatDbm
-import com.ikshana.vikiran.ui.format.formatField
-import com.ikshana.vikiran.ui.format.formatPercent
+import com.ikshana.vikiran.ui.format.formatOutsideFccComparison
 
 @Composable
 fun SourceRow(source: RfSource, modifier: Modifier = Modifier) {
@@ -53,13 +52,14 @@ fun SourceRow(source: RfSource, modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             val density = source.powerDensityWm2
-            val field = source.electricFieldVm
             val percent = source.referencePercent
+            val frequencyHz = source.frequencyHz
+            val limit = frequencyHz?.let { fccOutsideLimitMilliwattsPerSquareCm(it) }
             Text(
-                text = if (density != null && field != null && percent != null) {
-                    "${formatDensity(density)} · ${formatField(field)} · ${formatPercent(percent)} of the FCC limit"
+                text = if (density != null && percent != null && limit != null) {
+                    formatOutsideFccComparison(density, limit, percent, source.band)
                 } else {
-                    "${source.signalKind}. No FCC limit for this frequency."
+                    "${source.band}. No FCC limit for this frequency."
                 },
                 style = MaterialTheme.typography.bodyMedium,
             )

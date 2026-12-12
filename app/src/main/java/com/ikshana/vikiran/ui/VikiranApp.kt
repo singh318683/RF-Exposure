@@ -2,6 +2,7 @@ package com.ikshana.vikiran.ui
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -34,6 +35,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.ikshana.vikiran.R
 import com.ikshana.vikiran.scan.AppPermissions
+import com.ikshana.vikiran.ui.components.ZoneGlow
 import com.ikshana.vikiran.ui.screens.AboutScreen
 import com.ikshana.vikiran.ui.screens.DashboardScreen
 import com.ikshana.vikiran.ui.screens.DetailsScreen
@@ -116,13 +118,19 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
             modifier = Modifier.padding(padding),
         ) {
             composable(Routes.HOME) {
-                ScrollPage {
-                    DashboardScreen(
-                        state = ui.dashboard,
-                        phase = ui.readingPhase,
-                        onGetReading = onGetReading,
-                        onDetails = { nav.navigate(Routes.DETAILS) },
+                Box(Modifier.fillMaxSize()) {
+                    ZoneGlow(
+                        zone = ui.dashboard.zone,
+                        visible = ui.readingPhase == ReadingPhase.READY,
                     )
+                    ScrollPage {
+                        DashboardScreen(
+                            state = ui.dashboard,
+                            phase = ui.readingPhase,
+                            onGetReading = onGetReading,
+                            onDetails = { nav.navigate(Routes.DETAILS) },
+                        )
+                    }
                 }
             }
             composable(Routes.DETAILS) {
