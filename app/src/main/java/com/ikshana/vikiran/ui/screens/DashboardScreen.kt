@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -16,12 +15,10 @@ import androidx.compose.ui.unit.dp
 import com.ikshana.vikiran.R
 import com.ikshana.vikiran.domain.DashboardState
 import com.ikshana.vikiran.domain.ExposureMath
-import com.ikshana.vikiran.domain.ExposureZone
 import com.ikshana.vikiran.ui.ReadingPhase
 import com.ikshana.vikiran.ui.components.PulsingReadingButton
 import com.ikshana.vikiran.ui.components.RadarScan
 import com.ikshana.vikiran.ui.components.ResultReveal
-import com.ikshana.vikiran.ui.components.zoneColor
 
 @Composable
 fun DashboardScreen(
@@ -37,9 +34,8 @@ fun DashboardScreen(
     ) {
         when (phase) {
             ReadingPhase.IDLE -> {
-                WhatIsThisCard()
-                Disclaimer()
                 PulsingReadingButton(onClick = onGetReading)
+                Disclaimer()
             }
             ReadingPhase.CHECKING -> {
                 RadarScan(state)
@@ -49,7 +45,6 @@ fun DashboardScreen(
                     textAlign = TextAlign.Center,
                 )
                 Disclaimer()
-                WhatIsThisCard()
             }
             ReadingPhase.READY -> {
                 ResultReveal(
@@ -59,46 +54,9 @@ fun DashboardScreen(
                     onAgain = onGetReading,
                 )
                 Disclaimer()
-                WhatIsThisCard()
             }
         }
     }
-}
-
-@Composable
-private fun WhatIsThisCard() {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 1.dp,
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.what_is_this),
-                style = MaterialTheme.typography.titleLarge,
-            )
-            Text(
-                text = stringResource(R.string.what_is_this_body),
-                style = MaterialTheme.typography.bodyLarge,
-            )
-            ZoneLine(ExposureZone.NORMAL, R.string.zone_normal_line)
-            ZoneLine(ExposureZone.MODERATE, R.string.zone_moderate_line)
-            ZoneLine(ExposureZone.HIGH, R.string.zone_high_line)
-        }
-    }
-}
-
-@Composable
-private fun ZoneLine(zone: ExposureZone, text: Int) {
-    Text(
-        text = stringResource(text),
-        style = MaterialTheme.typography.bodyLarge,
-        color = zoneColor(zone),
-    )
 }
 
 @Composable

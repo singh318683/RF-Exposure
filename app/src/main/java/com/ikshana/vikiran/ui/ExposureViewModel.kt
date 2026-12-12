@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.ikshana.vikiran.data.OnboardingStore
 import com.ikshana.vikiran.data.SarLoader
 import com.ikshana.vikiran.data.UserSarStore
 import com.ikshana.vikiran.domain.DashboardState
@@ -27,30 +28,47 @@ data class UiState(
     val missingPermissions: List<PermissionGroup>,
     val permissionRequestAttempted: Boolean,
     val readingPhase: ReadingPhase,
+    val welcomeKnown: Boolean,
+    val showWelcome: Boolean,
 )
 
 class ExposureViewModel(app: Application) : AndroidViewModel(app) {
     private val catalog = SarLoader.load(app)
     private val store = UserSarStore(app)
+    private val onboarding = OnboardingStore(app)
     private val monitor = LiveExposureMonitor(app)
     private val asked = MutableStateFlow(false)
     private val permissionTick = MutableStateFlow(0)
     private val readingPhase = MutableStateFlow(ReadingPhase.IDLE)
     private var checkJob: Job? = null
     private var startCheckWhenPermissionDialogReturns = false
+    private val welcomeSeen: StateFlow<Boolean?> =
+        onboarding.seen.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    private val replayWelcome = MutableStateFlow(false)
 
     val ui: StateFlow<UiState> = combine(
-        monitor.scans,
-        store.custom,
-        asked,
-        permissionTick,
-        readingPhase,
-    ) { raw, custom, askedNow, _, phase ->
-        UiState(
-            dashboard = ExposureAssembler.assemble(raw, catalog, custom),
-            missingPermissions = missingGroups(),
-            permissionRequestAttempted = askedNow,
-            readingPhase = phase,
+        combine(
+            monitor.scans,
+            store.custom,
+            asked,
+            permissionTick,
+            readingPhase,
+        ) { raw, custom, askedNow, _, phase ->
+            UiState(
+                dashboard = ExposureAssembler.assemble(raw, catalog, custom),
+                missingPermissions = missingGroups(),
+                permissionRequestAttempted = askedNow,
+                readingPhase = phase,
+                welcomeKnown = false,
+                showWelcome = false,
+            )
+        },
+        welcomeSeen,
+        replayWelcome,
+    ) { base, seen, replay ->
+        base.copy(
+            welcomeKnown = seen != null,
+            showWelcome = shouldShowWelcome(seen, replay) == true,
         )
     }.stateIn(
         viewModelScope,
@@ -60,8 +78,19 @@ class ExposureViewModel(app: Application) : AndroidViewModel(app) {
             missingPermissions = missingGroups(),
             permissionRequestAttempted = false,
             readingPhase = ReadingPhase.IDLE,
+            welcomeKnown = false,
+            showWelcome = false,
         ),
     )
+
+    fun showWelcomeAgain() {
+        replayWelcome.value = true
+    }
+
+    fun finishWelcome() {
+        replayWelcome.value = false
+        viewModelScope.launch { onboarding.markSeen() }
+    }
 
     fun onForeground() {
         permissionTick.value += 1

@@ -2,6 +2,7 @@ package com.ikshana.vikiran.ui
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -41,6 +43,7 @@ import com.ikshana.vikiran.ui.screens.DashboardScreen
 import com.ikshana.vikiran.ui.screens.DetailsScreen
 import com.ikshana.vikiran.ui.screens.HowCalculatedScreen
 import com.ikshana.vikiran.ui.screens.PermissionsScreen
+import com.ikshana.vikiran.ui.screens.WelcomeScreens
 
 private object Routes {
     const val HOME = "home"
@@ -84,6 +87,11 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    Box(Modifier.fillMaxSize()) {
+    if (!ui.welcomeKnown) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+        return@Box
+    }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -103,6 +111,13 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
                     if (!atHome) {
                         IconButton(onClick = { nav.popBackStack() }) {
                             Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
+                        }
+                    }
+                },
+                actions = {
+                    if (atHome && ui.welcomeKnown && !ui.showWelcome) {
+                        IconButton(onClick = vm::showWelcomeAgain) {
+                            Icon(Icons.Rounded.Info, contentDescription = "What is this?")
                         }
                     }
                 },
@@ -158,6 +173,10 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
                     )
                 }
             }
+        }
+    }
+        if (ui.showWelcome) {
+            WelcomeScreens(onFinished = vm::finishWelcome)
         }
     }
 }

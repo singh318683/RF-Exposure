@@ -11,4 +11,8 @@
     <string name="get_my_reading">Get my reading</string>
     <string name="check_again">Check again</string>
     <string name="checking">Checking signals around you...</string>
+    <string name="welcome_subtitle">Your Body\'s EMF Scanner</string>
+    <string name="next">Next</string>
+    <string name="skip">Skip</string>
+    <string name="get_started">Get started</string>
 </resources>
