@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.ikshana.vikiran.domain.DashboardState
 import com.ikshana.vikiran.domain.PhoneSarSource
 import com.ikshana.vikiran.domain.SourceCategory
+import com.ikshana.vikiran.ui.components.LimitsCard
 import com.ikshana.vikiran.ui.components.SourceRow
 import com.ikshana.vikiran.ui.format.activityTitle
 import com.ikshana.vikiran.ui.format.formatClock
@@ -45,6 +46,7 @@ fun DetailsScreen(
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        LimitsCard(percent = state.combinedPercent)
         FriendlyCard(
             title = "Wi-Fi nearby",
             body = categoryLine(state, SourceCategory.WIFI, state.wifiPercent),

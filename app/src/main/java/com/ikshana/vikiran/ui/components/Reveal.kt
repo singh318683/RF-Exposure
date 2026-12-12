@@ -448,12 +448,24 @@ private fun SemicircleGauge(fraction: Float) {
         Canvas(
             Modifier
                 .fillMaxWidth()
-                .height(188.dp),
+                .height(210.dp),
         ) {
             val stroke = 16.dp.toPx()
-            val labelGap = 22.dp.toPx()
-            val radius = min(size.width / 2f - labelGap, size.height - 28.dp.toPx())
-            val center = Offset(size.width / 2f, size.height - 16.dp.toPx())
+            val labels = listOf(0f to "0%", 1f / 3f to "10%", 2f / 3f to "50%", 1f to "100%")
+            val paint = android.graphics.Paint().apply {
+                color = labelColor.toArgb()
+                textSize = 12.sp.toPx()
+                textAlign = android.graphics.Paint.Align.CENTER
+                isAntiAlias = true
+            }
+            val halfWidest = labels.maxOf { paint.measureText(it.second) } / 2f
+            val edgePad = 4.dp.toPx()
+            val center = Offset(size.width / 2f, size.height - paint.descent() - 6.dp.toPx())
+            val aboveBaseline = -paint.ascent() + 2.dp.toPx()
+            val byWidth = size.width / 2f - edgePad - halfWidest
+            val byHeight = (center.y - aboveBaseline) / 0.87f
+            val labelRadius = min(byWidth, byHeight).coerceAtLeast(48.dp.toPx())
+            val radius = (labelRadius - 18.dp.toPx()).coerceAtLeast(40.dp.toPx())
             val topLeft = Offset(center.x - radius, center.y - radius)
             val arcSize = Size(radius * 2f, radius * 2f)
             listOf(NormalColor, ModerateColor, HighColor).forEachIndexed { index, color ->
@@ -481,16 +493,11 @@ private fun SemicircleGauge(fraction: Float) {
                 cap = StrokeCap.Round,
             )
             drawCircle(color = needleColor, radius = 7.dp.toPx(), center = center)
-            val paint = android.graphics.Paint().apply {
-                color = labelColor.toArgb()
-                textSize = 12.sp.toPx()
-                textAlign = android.graphics.Paint.Align.CENTER
-                isAntiAlias = true
-            }
-            listOf(0f to "0%", 1f / 3f to "10%", 2f / 3f to "50%", 1f to "100%").forEach { (mark, text) ->
+            labels.forEach { (mark, text) ->
                 val markAngle = Math.toRadians((180f + 180f * mark).toDouble())
-                val x = center.x + (radius + 16.dp.toPx()) * cos(markAngle).toFloat()
-                val y = center.y + (radius + 16.dp.toPx()) * sin(markAngle).toFloat() + 4.dp.toPx()
+                val x = (center.x + labelRadius * cos(markAngle).toFloat())
+                    .coerceIn(halfWidest + edgePad, size.width - halfWidest - edgePad)
+                val y = center.y + labelRadius * sin(markAngle).toFloat()
                 drawContext.canvas.nativeCanvas.drawText(text, x, y, paint)
             }
         }
