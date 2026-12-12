@@ -3,4 +3,12 @@
     <string name="app_name">Vikiran</string>
     <string name="full_title">Vikiran: EMF Body Exposure</string>
     <string name="honesty">Calculated from your phone\'s signals using FCC formulas. Close, but not a lab-grade meter.</string>
+    <string name="what_is_this">What is this?</string>
+    <string name="what_is_this_body">Your phone, Wi-Fi routers, Bluetooth and mobile towers all send out invisible radio waves. Your body absorbs a tiny bit of them. This app checks those signals around you and from your own phone, and tells you how much your body is getting compared with the safe limits set by the FCC (the US safety regulator).</string>
+    <string name="zone_normal_line">Normal — well within safe limits</string>
+    <string name="zone_moderate_line">Moderate — within limits but higher than usual</string>
+    <string name="zone_high_line">High — getting close to the limit</string>
+    <string name="get_my_reading">Get my reading</string>
+    <string name="check_again">Check again</string>
+    <string name="checking">Checking signals around you...</string>
 </resources>

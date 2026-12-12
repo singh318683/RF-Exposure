@@ -1,5 +1,7 @@
 package com.ikshana.vikiran.ui
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -55,6 +57,18 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
     val route = backStack?.destination?.route ?: Routes.HOME
     val atHome = route == Routes.HOME
     val lifecycleOwner = LocalLifecycleOwner.current
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions(),
+    ) { vm.onPermissionResult() }
+    val onGetReading = {
+        val needed = vm.permissionsToRequest()
+        if (needed.isNotEmpty()) {
+            vm.armCheckAfterPermissions()
+            permissionLauncher.launch(needed)
+        } else {
+            vm.startCheck()
+        }
+    }
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -105,9 +119,9 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
                 ScrollPage {
                     DashboardScreen(
                         state = ui.dashboard,
-                        permissionsMissing = ui.missingPermissions.isNotEmpty(),
+                        phase = ui.readingPhase,
+                        onGetReading = onGetReading,
                         onDetails = { nav.navigate(Routes.DETAILS) },
-                        onPermissions = { nav.navigate(Routes.PERMISSIONS) },
                     )
                 }
             }

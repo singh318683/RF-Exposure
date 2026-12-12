@@ -2,7 +2,7 @@
 
 Vikiran is an Android app from Ikshana Solutions. It calculates EMF exposure reaching the person holding the phone: energy from nearby Wi-Fi, Bluetooth, and cellular radios, plus the phone’s own transmissions.
 
-The launcher name is **Vikiran**. The full name is **Vikiran: EMF Body Exposure**. The main screen shows one word — Normal, Moderate, or High — and one sentence. Numbers sit behind **See details**.
+The launcher name is **Vikiran**. The full name is **Vikiran: EMF Body Exposure**. The app opens with a short explanation and a **Get my reading** button. After a few seconds of checking, the main screen shows one word — Normal, Moderate, or High — and one sentence. **Check again** repeats the scan. Numbers sit behind **See details**.
 
 Calculated from your phone's signals using FCC formulas. Close, but not a lab-grade meter. Vikiran makes no health claim.
 

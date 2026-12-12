@@ -13,6 +13,8 @@ import com.ikshana.vikiran.domain.SarInput
 import com.ikshana.vikiran.scan.AppPermissions
 import com.ikshana.vikiran.scan.LiveExposureMonitor
 import com.ikshana.vikiran.scan.PermissionGroup
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -24,6 +26,7 @@ data class UiState(
     val dashboard: DashboardState,
     val missingPermissions: List<PermissionGroup>,
     val permissionRequestAttempted: Boolean,
+    val readingPhase: ReadingPhase,
 )
 
 class ExposureViewModel(app: Application) : AndroidViewModel(app) {
@@ -32,17 +35,22 @@ class ExposureViewModel(app: Application) : AndroidViewModel(app) {
     private val monitor = LiveExposureMonitor(app)
     private val asked = MutableStateFlow(false)
     private val permissionTick = MutableStateFlow(0)
+    private val readingPhase = MutableStateFlow(ReadingPhase.IDLE)
+    private var checkJob: Job? = null
+    private var startCheckWhenPermissionDialogReturns = false
 
     val ui: StateFlow<UiState> = combine(
         monitor.scans,
         store.custom,
         asked,
         permissionTick,
-    ) { raw, custom, askedNow, _ ->
+        readingPhase,
+    ) { raw, custom, askedNow, _, phase ->
         UiState(
             dashboard = ExposureAssembler.assemble(raw, catalog, custom),
             missingPermissions = missingGroups(),
             permissionRequestAttempted = askedNow,
+            readingPhase = phase,
         )
     }.stateIn(
         viewModelScope,
@@ -51,21 +59,45 @@ class ExposureViewModel(app: Application) : AndroidViewModel(app) {
             dashboard = ExposureAssembler.assemble(monitor.scans.value, catalog, null),
             missingPermissions = missingGroups(),
             permissionRequestAttempted = false,
+            readingPhase = ReadingPhase.IDLE,
         ),
     )
 
     fun onForeground() {
         permissionTick.value += 1
-        monitor.start(viewModelScope)
+        if (readingPhase.value == ReadingPhase.CHECKING) {
+            monitor.start(viewModelScope)
+        }
     }
 
     fun onBackground() {
         monitor.stop()
     }
 
+    /** The permission dialog is about to open. The scan starts when it returns. */
+    fun armCheckAfterPermissions() {
+        startCheckWhenPermissionDialogReturns = true
+    }
+
     fun onPermissionResult() {
         asked.value = true
         permissionTick.value += 1
+        if (startCheckWhenPermissionDialogReturns) {
+            startCheckWhenPermissionDialogReturns = false
+            startCheck()
+        }
+    }
+
+    fun startCheck() {
+        checkJob?.cancel()
+        readingPhase.value = ReadingFlow.onStart(readingPhase.value)
+        monitor.stop()
+        monitor.start(viewModelScope)
+        checkJob = viewModelScope.launch {
+            delay(ReadingFlow.CHECK_WINDOW_MS)
+            readingPhase.value = ReadingFlow.onCheckFinished(readingPhase.value)
+            monitor.stop()
+        }
     }
 
     fun permissionsToRequest(): Array<String> =
