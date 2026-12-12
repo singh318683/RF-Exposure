@@ -10,7 +10,7 @@ Package id: `com.ikshana.vikiran`. Version 1.0.0 (versionCode 1). Minimum Androi
 
 ## Open the project in Android Studio
 
-1. Install a current Android Studio on Windows, with Android SDK 35 (or newer) and a JDK 17 or newer. Android Studio’s embedded JDK is enough.
+1. Install a current Android Studio on Windows, with Android SDK 35 (or newer). Android Studio’s bundled JDK works, including JDK 25. This project uses Gradle 9.6.0, Android Gradle Plugin 9.4.1, and Kotlin 2.5.0, which run on JDK 17, 21, or 25. App bytecode still targets Java 17.
 2. Clone this repository and choose **File → Open**. Select the folder that contains `settings.gradle.kts`, not the `app` folder inside it.
 3. Wait for Gradle sync. If Android Studio asks to install SDK 35 or the matching build tools, accept.
 4. The run configuration is the `app` module.
