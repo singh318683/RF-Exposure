@@ -45,9 +45,11 @@ Tablets without a cellular radio still include Wi-Fi and Bluetooth. The phone’
 
 You do not have to type anything to see a result. An unrecognized phone uses 1.6 W/kg, the FCC maximum, so the calculated reading is not shown as lower than a phone tested at the legal limit.
 
-If you want a closer number, dial `*#07#`. That screen shows the head and body values in W/kg. Enter both under **See details** and save. Those numbers stay on the device and replace the built-in row.
+If the model is in the bundled table, See details shows the published head and body rating and which of the two this check used. A call uses the head rating. Everything else uses the body rating.
 
-The built-in table is a starter set of published compliance maxima for recent Samsung Galaxy S and A models, Google Pixel, OnePlus, Xiaomi, and Motorola phones. A US FCC figure (averaged over 1 g) is not the same test as a 10 g figure used in some other countries. If `*#07#` disagrees with the table, trust the phone.
+If you want to replace that, open **See details** and type both numbers. The manual form mentions `*#07#` only as an optional hint. Those numbers stay on the device and replace the built-in row.
+
+The table is limited to 1 g values checked against an FCC grant, an FCC SAR report, or the manufacturer's safety page. A model that could not be checked is left out, including many India-only variants. A US FCC figure (averaged over 1 g) is not the same test as a 10 g figure used in some other countries.
 
 ## How the numbers are calculated
 
@@ -134,7 +136,7 @@ The project is ready to open and run. Publishing still needs a few things only y
 - In Play Console, create the app with package name `com.ikshana.vikiran` and store title **Vikiran: EMF Body Exposure**. The launcher name on the phone stays Vikiran. Target API is already 35.
 - Write a privacy policy and put its URL on the store listing. The location permission exists only so Android will return Wi-Fi and cell measurements. Vikiran does not store or transmit location. Say that plainly. Play also expects a Data safety form: no data collected off the device, location permission used but not collected.
 - Add screenshots, a short description, and a content rating. There are no ads.
-- The SAR table is not a certification file. Keep telling people to confirm `*#07#`.
+- The SAR table is not a certification file. It only includes models whose 1 g head and body figures were checked against a published grant or safety page.
 
 ## Credits
 

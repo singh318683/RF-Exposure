@@ -68,7 +68,7 @@ fun HowCalculatedScreen() {
         )
         Section(
             title = "If your model is missing",
-            body = "The result still shows. An unrecognized phone uses $limit W/kg, the FCC maximum, so it is not shown as lower than a phone tested at the legal limit. You can replace that from the *#07# screen. You never have to, to see a result.",
+            body = "The result still shows. An unrecognized phone uses $limit W/kg, the FCC maximum, so it is not shown as lower than a phone tested at the legal limit. You can type a head and body rating under See details. You never have to, to see a result.",
         )
     }
 }

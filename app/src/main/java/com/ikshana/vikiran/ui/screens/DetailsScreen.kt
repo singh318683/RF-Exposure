@@ -29,6 +29,7 @@ import com.ikshana.vikiran.ui.format.activityTitle
 import com.ikshana.vikiran.ui.format.formatClock
 import com.ikshana.vikiran.ui.format.formatPercent
 import com.ikshana.vikiran.ui.format.formatPhoneFccComparison
+import com.ikshana.vikiran.ui.format.formatOfficialSar
 import com.ikshana.vikiran.ui.format.friendlyCategory
 
 @Composable
@@ -111,11 +112,13 @@ private fun categoryLine(state: DashboardState, category: SourceCategory, percen
 private fun phoneLine(state: DashboardState): String {
     val phone = state.ownPhone
     val share = "${formatPhoneFccComparison(phone.estimatedSarWkg, phone.percentOfLimit)} ${activityTitle(phone)}."
+    val which = if (phone.useHeadSar) "head" else "body"
     val who = when (phone.sarSource) {
-        PhoneSarSource.CATALOG -> "Using the published rating for ${phone.marketingName}."
-        PhoneSarSource.USER -> "Using the numbers you saved."
+        PhoneSarSource.CATALOG ->
+            "Found your phone's official rating automatically. Your phone: ${phone.marketingName} - official SAR ${formatOfficialSar(phone.sarHeadWkg)} (head) / ${formatOfficialSar(phone.sarBodyWkg)} (body), source: ${phone.sourceLabel}. This check uses the $which rating."
+        PhoneSarSource.USER -> "Using the numbers you saved. This check uses the $which rating."
         PhoneSarSource.FCC_LIMIT_STAND_IN ->
-            "This exact phone isn't in the list, so this uses the highest rating the FCC allows."
+            "We couldn't find your model yet. This check uses the highest rating the FCC allows until you enter the numbers."
     }
     val extra = phone.activityNote?.let { " $it" }.orEmpty()
     return "$who $share$extra"
@@ -135,9 +138,19 @@ private fun PhoneNumbers(
         mutableStateOf(if (phone.sarSource == PhoneSarSource.USER) phone.sarBodyWkg.toString() else "")
     }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
-    Text("Only if the phone above looks wrong", style = MaterialTheme.typography.titleLarge)
+    val missing = phone.sarSource == PhoneSarSource.FCC_LIMIT_STAND_IN
     Text(
-        "Most people can skip this. Dial *#07# and type the head and body numbers shown there, in W/kg.",
+        if (missing) "Enter a rating yourself" else "Only if the automatic rating looks wrong",
+        style = MaterialTheme.typography.titleLarge,
+    )
+    if (missing) {
+        Text(
+            "We couldn't find your model yet.",
+            style = MaterialTheme.typography.bodyLarge,
+        )
+    }
+    Text(
+        "Optional: dial *#07# and type the head and body numbers shown there, in W/kg.",
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

@@ -49,7 +49,7 @@ fun AboutScreen() {
             Text("FCC exposure limits")
         }
         Text(
-            "The built-in phone list is a starter set of published ratings. If it does not match your phone, the *#07# screen on the phone is the one to trust. You can save those numbers in Details. You do not have to.",
+            "Vikiran looks up this phone's published rating from the model number. If your model is not in the list yet, you can type the head and body numbers under See details. You do not have to.",
             style = MaterialTheme.typography.bodyLarge,
         )
     }

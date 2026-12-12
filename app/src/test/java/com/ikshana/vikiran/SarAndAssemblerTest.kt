@@ -8,6 +8,7 @@ import com.ikshana.vikiran.domain.PhoneSarSource
 import com.ikshana.vikiran.domain.RadioActivity
 import com.ikshana.vikiran.domain.RawScan
 import com.ikshana.vikiran.domain.SarCatalog
+import com.ikshana.vikiran.domain.SarEntry
 import com.ikshana.vikiran.domain.SarInput
 import com.ikshana.vikiran.domain.SourceCategory
 import com.ikshana.vikiran.domain.SourceEvaluation
@@ -24,8 +25,8 @@ class SarAndAssemblerTest {
     @Test
     fun catalog_coversRequestedBrandsAndPositiveSar() {
         val makers = catalog.flatMap { it.manufacturers }.map { it.lowercase() }.toSet()
-        assertTrue(makers.containsAll(listOf("samsung", "google", "oneplus", "xiaomi", "motorola")))
-        assertTrue(catalog.size >= 20)
+        assertTrue(makers.containsAll(listOf("samsung", "google", "oneplus", "nothing")))
+        assertTrue(catalog.size >= 40)
         catalog.forEach { entry ->
             assertTrue(entry.marketingName.isNotBlank())
             assertTrue(entry.modelPrefixes.isNotEmpty())
@@ -38,19 +39,58 @@ class SarAndAssemblerTest {
     }
 
     @Test
-    fun match_prefersTheLongerExactNameAndTheRightS22Variant() {
+    fun match_prefersTheLongerExactNameAndTheRightVariant() {
         assertEquals("Pixel 8", SarCatalog.match(catalog, "Google", "Pixel 8")!!.marketingName)
+        assertEquals(1.10, SarCatalog.match(catalog, "google", "Pixel 8")!!.sarHeadWkg, 0.0)
         assertEquals("Pixel 8 Pro", SarCatalog.match(catalog, "Google", "Pixel 8 Pro")!!.marketingName)
         assertNull(SarCatalog.match(catalog, "Google", "Pixel 8 Pro XL"))
-        assertEquals("Galaxy S24 Ultra", SarCatalog.match(catalog, "samsung", "SM-S928B")!!.marketingName)
+        assertEquals("Galaxy S24 Ultra", SarCatalog.match(catalog, "samsung", "SM-S928U1")!!.marketingName)
         assertEquals(1.26, SarCatalog.match(catalog, "Samsung", "SM-S928U")!!.sarHeadWkg, 0.0)
-        assertEquals("Galaxy S22 (US)", SarCatalog.match(catalog, "samsung", "SM-S901U1")!!.marketingName)
-        assertEquals("Galaxy S22 (international)", SarCatalog.match(catalog, "samsung", "SM-S901B")!!.marketingName)
+        assertNull(SarCatalog.match(catalog, "samsung", "SM-S928B"))
+        assertEquals("Galaxy S22", SarCatalog.match(catalog, "samsung", "SM-S901U1")!!.marketingName)
+        assertNull(SarCatalog.match(catalog, "samsung", "SM-S901B"))
         assertEquals("OnePlus 12", SarCatalog.match(catalog, "OnePlus", "CPH2583")!!.marketingName)
-        assertEquals("OnePlus 9", SarCatalog.match(catalog, "OnePlus", "OnePlus 9")!!.marketingName)
-        assertNull(SarCatalog.match(catalog, "OnePlus", "OnePlus 9R"))
+        assertEquals("OnePlus 11", SarCatalog.match(catalog, "OnePlus", "OnePlus 11")!!.marketingName)
+        assertNull(SarCatalog.match(catalog, "OnePlus", "OnePlus 11R"))
         assertNull(SarCatalog.match(catalog, "Fairphone", "FP5"))
     }
+
+    @Test
+    fun match_s10e_isCaseInsensitiveAndKeepsUsAndInternationalApart() {
+        val us = SarCatalog.match(catalog, "samsung", "SM-G970U")!!
+        assertEquals("Galaxy S10e", us.marketingName)
+        assertEquals(0.68, us.sarHeadWkg, 0.0)
+        assertEquals(0.92, us.sarBodyWkg, 0.0)
+        assertEquals(0.68, SarCatalog.match(catalog, "Samsung", "sm-g970u1")!!.sarHeadWkg, 0.0)
+        assertEquals(0.92, SarCatalog.match(catalog, "samsung", "SM-G970W")!!.sarBodyWkg, 0.0)
+        val intl = SarCatalog.match(catalog, "SAMSUNG", "SM-G970F/DS")!!
+        assertEquals(0.557, intl.sarHeadWkg, 0.0)
+        assertEquals(0.703, intl.sarBodyWkg, 0.0)
+    }
+
+    @Test
+    fun match_starFamilyLosesToALongerExactCode() {
+        val family = entry("Family", listOf("SM-G970*"), 0.10)
+        val us = entry("US", listOf("SM-G970U"), 0.68)
+        val intl = entry("International", listOf("SM-G970F"), 0.557)
+        val rows = listOf(family, us, intl)
+        assertEquals("US", SarCatalog.match(rows, "samsung", "SM-G970U")!!.marketingName)
+        assertEquals("US", SarCatalog.match(rows, "samsung", "SM-G970U1")!!.marketingName)
+        assertEquals("International", SarCatalog.match(rows, "samsung", "sm-g970f")!!.marketingName)
+        assertEquals("Family", SarCatalog.match(rows, "samsung", "SM-G970N")!!.marketingName)
+        assertNull(SarCatalog.match(listOf(entry("Pixel 8", listOf("Pixel 8"), 1.1)), "Google", "Pixel 8 Pro"))
+    }
+
+    private fun entry(name: String, prefixes: List<String>, head: Double) = SarEntry(
+        manufacturers = listOf("samsung", "google"),
+        marketingName = name,
+        modelPrefixes = prefixes,
+        sarHeadWkg = head,
+        sarBodyWkg = head,
+        standard = "FCC 1g",
+        source = "test",
+        note = "test",
+    )
 
     @Test
     fun sarInput_rejectsBlankZeroAndHugeValues() {

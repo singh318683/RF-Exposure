@@ -102,6 +102,11 @@ fun formatField(voltsPerMeter: Double): String = when {
 
 fun formatSar(wkg: Double): String = String.format(Locale.US, "%.2f W/kg", wkg)
 
+fun formatOfficialSar(wkg: Double): String {
+    val raw = String.format(Locale.US, "%.3f", wkg).trimEnd('0').trimEnd('.')
+    return "$raw W/kg"
+}
+
 fun formatClock(millis: Long): String =
     SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date(millis))
 
