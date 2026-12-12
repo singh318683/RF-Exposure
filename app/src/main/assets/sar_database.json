@@ -1,0 +1,265 @@
+{
+  "disclaimer": "Published compliance maxima for a starter set of recent phones. They are not a measurement of this device. Regional variants differ. Confirm with *#07# and save your own values if they do not match.",
+  "entries": [
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S24 Ultra",
+      "modelPrefixes": ["SM-S928"],
+      "sarHeadWkg": 1.26,
+      "sarBodyWkg": 0.62,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMS928U, cellular only",
+      "note": "US FCC 1 g cellular-only maximum. Other countries often show a different 10 g number on *#07#. Enter that if you want to use it."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S24+",
+      "modelPrefixes": ["SM-S926"],
+      "sarHeadWkg": 1.16,
+      "sarBodyWkg": 1.14,
+      "standard": "FCC 1g",
+      "source": "Published FCC cellular-only SAR for the US Galaxy S24+",
+      "note": "US FCC 1 g cellular-only maximum. Other countries often show a different 10 g number on *#07#. Enter that if you want to use it."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S24",
+      "modelPrefixes": ["SM-S921"],
+      "sarHeadWkg": 1.23,
+      "sarBodyWkg": 1.14,
+      "standard": "FCC 1g",
+      "source": "Published FCC cellular-only SAR for the US Galaxy S24",
+      "note": "US FCC 1 g cellular-only maximum. Other countries often show a different 10 g number on *#07#. Enter that if you want to use it."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S23 Ultra",
+      "modelPrefixes": ["SM-S918"],
+      "sarHeadWkg": 0.98,
+      "sarBodyWkg": 1.10,
+      "standard": "FCC 1g",
+      "source": "Published FCC cellular-only SAR for the US Galaxy S23 Ultra",
+      "note": "US FCC 1 g cellular-only maximum. Other countries often show a different 10 g number on *#07#. Enter that if you want to use it."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S23+",
+      "modelPrefixes": ["SM-S916"],
+      "sarHeadWkg": 0.72,
+      "sarBodyWkg": 1.01,
+      "standard": "FCC 1g",
+      "source": "Published FCC cellular-only SAR for the US Galaxy S23+",
+      "note": "US FCC 1 g cellular-only maximum. Other countries often show a different 10 g number on *#07#. Enter that if you want to use it."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S23",
+      "modelPrefixes": ["SM-S911"],
+      "sarHeadWkg": 0.75,
+      "sarBodyWkg": 0.70,
+      "standard": "FCC 1g",
+      "source": "Published FCC cellular-only SAR for the US Galaxy S23",
+      "note": "US FCC 1 g cellular-only maximum. Other countries often show a different 10 g number on *#07#. Enter that if you want to use it."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S22 Ultra",
+      "modelPrefixes": ["SM-S908"],
+      "sarHeadWkg": 1.18,
+      "sarBodyWkg": 0.98,
+      "standard": "FCC 1g",
+      "source": "Published FCC cellular-only SAR for the US Galaxy S22 Ultra",
+      "note": "US FCC 1 g cellular-only maximum. Other countries often show a different 10 g number on *#07#. Enter that if you want to use it."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S22 (US)",
+      "modelPrefixes": ["SM-S901U", "SM-S901W"],
+      "sarHeadWkg": 1.03,
+      "sarBodyWkg": 1.15,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMS901U, cellular only",
+      "note": "US FCC 1 g cellular-only maximum for SM-S901U. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S22 (international)",
+      "modelPrefixes": ["SM-S901B", "SM-S901E", "SM-S901N", "SM-S9010"],
+      "sarHeadWkg": 1.21,
+      "sarBodyWkg": 1.59,
+      "standard": "EU 10g",
+      "source": "Published EU SAR for Galaxy S22 SM-S901B",
+      "note": "10 g figure published for the international S22. Confirm on this phone with *#07#."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy A55 5G",
+      "modelPrefixes": ["SM-A556"],
+      "sarHeadWkg": 0.68,
+      "sarBodyWkg": 1.04,
+      "standard": "EU 10g",
+      "source": "Published EU SAR for Galaxy A55 5G",
+      "note": "10 g figure. Confirm on this phone with *#07#."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy A54 5G",
+      "modelPrefixes": ["SM-A546"],
+      "sarHeadWkg": 0.87,
+      "sarBodyWkg": 0.67,
+      "standard": "FCC 1g",
+      "source": "Published FCC cellular-only SAR for the US Galaxy A54 5G",
+      "note": "US FCC 1 g cellular-only maximum. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy A15 5G",
+      "modelPrefixes": ["SM-A156"],
+      "sarHeadWkg": 0.56,
+      "sarBodyWkg": 0.65,
+      "standard": "FCC 1g",
+      "source": "Published FCC cellular-only SAR for the US Galaxy A15 5G",
+      "note": "US FCC 1 g cellular-only maximum. The 4G A15 (SM-A155) is not this row. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 9 Pro",
+      "modelPrefixes": ["Pixel 9 Pro"],
+      "sarHeadWkg": 1.13,
+      "sarBodyWkg": 0.99,
+      "standard": "FCC 1g",
+      "source": "FCC ID A4RGEC77, cellular only",
+      "note": "Exact name match, so Pixel 9 Pro XL and Pixel 9 Pro Fold are not included. US FCC 1 g cellular-only maximum. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 9",
+      "modelPrefixes": ["Pixel 9"],
+      "sarHeadWkg": 0.87,
+      "sarBodyWkg": 0.99,
+      "standard": "FCC 1g",
+      "source": "FCC ID A4RGUR25, cellular only",
+      "note": "Exact name match, so Pixel 9 Pro is a different row. US FCC 1 g cellular-only maximum. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 8 Pro",
+      "modelPrefixes": ["Pixel 8 Pro"],
+      "sarHeadWkg": 1.12,
+      "sarBodyWkg": 1.02,
+      "standard": "FCC 1g",
+      "source": "Published FCC cellular-only SAR for Pixel 8 Pro",
+      "note": "Exact name match. US FCC 1 g cellular-only maximum. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 8",
+      "modelPrefixes": ["Pixel 8"],
+      "sarHeadWkg": 1.05,
+      "sarBodyWkg": 0.99,
+      "standard": "FCC 1g",
+      "source": "Published FCC cellular-only SAR for Pixel 8",
+      "note": "Exact name match, so Pixel 8 Pro and Pixel 8a are not this row. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 7 Pro",
+      "modelPrefixes": ["Pixel 7 Pro"],
+      "sarHeadWkg": 1.09,
+      "sarBodyWkg": 0.91,
+      "standard": "FCC 1g",
+      "source": "Published FCC cellular-only SAR for Pixel 7 Pro",
+      "note": "US FCC 1 g cellular-only maximum. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 7a",
+      "modelPrefixes": ["Pixel 7a"],
+      "sarHeadWkg": 1.20,
+      "sarBodyWkg": 0.95,
+      "standard": "FCC 1g",
+      "source": "Published FCC cellular-only SAR for Pixel 7a",
+      "note": "US FCC 1 g cellular-only maximum. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 7",
+      "modelPrefixes": ["Pixel 7"],
+      "sarHeadWkg": 1.19,
+      "sarBodyWkg": 1.17,
+      "standard": "FCC 1g",
+      "source": "Published FCC cellular-only SAR for Pixel 7",
+      "note": "Exact name match, so Pixel 7 Pro and Pixel 7a are different rows. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["oneplus"],
+      "marketingName": "OnePlus 12",
+      "modelPrefixes": ["CPH2583", "CPH2573", "CPH2581", "OnePlus 12"],
+      "sarHeadWkg": 1.19,
+      "sarBodyWkg": 0.93,
+      "standard": "FCC 1g",
+      "source": "FCC ID 2ABZ2-AA550 (CPH2583), head and body-worn",
+      "note": "The grant is for CPH2583. Other regional codes are matched with that figure. OnePlus 12R is not this row. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["oneplus"],
+      "marketingName": "OnePlus 9 Pro",
+      "modelPrefixes": ["LE2121", "OnePlus 9 Pro"],
+      "sarHeadWkg": 1.19,
+      "sarBodyWkg": 1.19,
+      "standard": "Published",
+      "source": "Published OnePlus 9 Pro head and body SAR",
+      "note": "Averaging standard was not re-checked against the grant. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["oneplus"],
+      "marketingName": "OnePlus 9",
+      "modelPrefixes": ["LE2111", "OnePlus 9"],
+      "sarHeadWkg": 1.19,
+      "sarBodyWkg": 0.78,
+      "standard": "Published",
+      "source": "Published OnePlus 9 head and body SAR",
+      "note": "Exact name match, so OnePlus 9 Pro is a different row. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["oneplus"],
+      "marketingName": "OnePlus Nord 2",
+      "modelPrefixes": ["DN2101", "OnePlus Nord 2"],
+      "sarHeadWkg": 1.14,
+      "sarBodyWkg": 1.15,
+      "standard": "Published",
+      "source": "Published OnePlus Nord 2 head and body SAR",
+      "note": "Exact name match, so Nord 2T is not this row. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["oneplus"],
+      "marketingName": "OnePlus Nord",
+      "modelPrefixes": ["AC2001", "OnePlus Nord"],
+      "sarHeadWkg": 1.06,
+      "sarBodyWkg": 0.93,
+      "standard": "Published",
+      "source": "Published OnePlus Nord head and body SAR",
+      "note": "Exact name match, so Nord 2, Nord CE, and Nord N series are not this row. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["xiaomi", "redmi"],
+      "marketingName": "Xiaomi 14",
+      "modelPrefixes": ["23127PN0CG", "MZB0GFFIN", "Xiaomi 14"],
+      "sarHeadWkg": 0.918,
+      "sarBodyWkg": 0.648,
+      "standard": "Published",
+      "source": "Published Xiaomi 14 head and body SAR",
+      "note": "Exact name match, so Xiaomi 14 Ultra and 14T are not this row. Confirm with *#07#."
+    },
+    {
+      "manufacturers": ["motorola"],
+      "marketingName": "Motorola Edge 40 Neo",
+      "modelPrefixes": ["PAYJ0005IN", "motorola edge 40 neo", "moto edge 40 neo"],
+      "sarHeadWkg": 1.00,
+      "sarBodyWkg": 1.23,
+      "standard": "Published",
+      "source": "Published Motorola Edge 40 Neo head and body SAR",
+      "note": "Averaging standard was not re-checked. Confirm with *#07#."
+    }
+  ]
+}
