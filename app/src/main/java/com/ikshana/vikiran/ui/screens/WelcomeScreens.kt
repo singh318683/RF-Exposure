@@ -41,6 +41,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -163,22 +164,30 @@ private fun BannerPage() {
                 ),
             ),
     ) {
-        WelcomeRings(reduced)
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
-                .padding(horizontal = 28.dp)
-                .padding(bottom = 140.dp),
+                .padding(bottom = 148.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
         ) {
+            Box(
+                modifier = Modifier
+                    .padding(top = 12.dp)
+                    .fillMaxWidth()
+                    .height(260.dp)
+                    .clipToBounds(),
+            ) {
+                WelcomeRings(reduced)
+            }
+            Spacer(Modifier.height(24.dp))
             Text(
                 text = stringResource(R.string.app_name),
                 color = BannerText,
                 fontSize = 56.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 28.dp),
             )
             Spacer(Modifier.height(8.dp))
             Text(
@@ -187,6 +196,7 @@ private fun BannerPage() {
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 28.dp),
             )
         }
     }
@@ -217,8 +227,8 @@ private fun AnimatedRings() {
 private fun RingCanvas(pulse: Float, animate: Boolean) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
-            val center = Offset(size.width / 2f, size.height * 0.42f)
-            val maxR = min(size.width, size.height) * 0.48f
+            val center = Offset(size.width / 2f, size.height / 2f)
+            val maxR = min(size.width, size.height) / 2f * 0.86f
             for (ring in 1..3) {
                 drawCircle(
                     color = BannerGlow.copy(alpha = 0.35f),
@@ -243,9 +253,7 @@ private fun RingCanvas(pulse: Float, animate: Boolean) {
             imageVector = Icons.Rounded.Person,
             contentDescription = null,
             tint = BannerText,
-            modifier = Modifier
-                .padding(bottom = 72.dp)
-                .size(54.dp),
+            modifier = Modifier.size(54.dp),
         )
     }
 }
