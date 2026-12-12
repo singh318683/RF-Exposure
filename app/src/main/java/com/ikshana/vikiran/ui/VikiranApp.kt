@@ -40,6 +40,7 @@ import com.ikshana.vikiran.scan.AppPermissions
 import com.ikshana.vikiran.ui.components.ZoneGlow
 import com.ikshana.vikiran.ui.screens.AboutScreen
 import com.ikshana.vikiran.ui.screens.DashboardScreen
+import com.ikshana.vikiran.ui.screens.IdleHome
 import com.ikshana.vikiran.ui.screens.DetailsScreen
 import com.ikshana.vikiran.ui.screens.HowCalculatedScreen
 import com.ikshana.vikiran.ui.screens.PermissionsScreen
@@ -138,13 +139,17 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
                         zone = ui.dashboard.zone,
                         visible = ui.readingPhase == ReadingPhase.READY,
                     )
-                    ScrollPage {
-                        DashboardScreen(
-                            state = ui.dashboard,
-                            phase = ui.readingPhase,
-                            onGetReading = onGetReading,
-                            onDetails = { nav.navigate(Routes.DETAILS) },
-                        )
+                    if (ui.readingPhase == ReadingPhase.IDLE) {
+                        IdleHome(onGetReading = onGetReading)
+                    } else {
+                        ScrollPage {
+                            DashboardScreen(
+                                state = ui.dashboard,
+                                phase = ui.readingPhase,
+                                onGetReading = onGetReading,
+                                onDetails = { nav.navigate(Routes.DETAILS) },
+                            )
+                        }
                     }
                 }
             }

@@ -15,6 +15,8 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,6 +43,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -143,31 +146,39 @@ private fun BreathingReadingButton(onClick: () -> Unit) {
 @Composable
 private fun ReadingButton(onClick: () -> Unit, scale: Float, glow: Float) {
     val primary = MaterialTheme.colorScheme.primary
-    val pulse = scale to glow
+    val shape = RoundedCornerShape(50)
     Box(
-        modifier = Modifier.fillMaxWidth().height(92.dp),
+        modifier = Modifier.fillMaxWidth(),
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.fillMaxSize()) {
-            drawCircle(
-                color = primary.copy(alpha = pulse.second * 0.45f),
-                radius = size.minDimension * 0.46f * pulse.first,
-                center = center,
+        Canvas(Modifier.fillMaxWidth().height(92.dp)) {
+            val side = 8.dp.toPx()
+            val spread = 5.dp.toPx() * glow.coerceIn(0.25f, 1f)
+            val top = 18.dp.toPx()
+            val height = size.height - top * 2
+            val corner = height / 2f
+            drawRoundRect(
+                color = primary.copy(alpha = 0.18f * glow),
+                topLeft = Offset(side - spread, top - spread),
+                size = Size(size.width - (side - spread) * 2, height + spread * 2),
+                cornerRadius = CornerRadius(corner + spread, corner + spread),
             )
-            drawCircle(
-                color = primary.copy(alpha = pulse.second),
-                radius = size.minDimension * 0.34f * pulse.first,
-                center = center,
+            drawRoundRect(
+                color = primary.copy(alpha = 0.30f * glow),
+                topLeft = Offset(side, top),
+                size = Size(size.width - side * 2, height),
+                cornerRadius = CornerRadius(corner, corner),
             )
         }
         Button(
             onClick = onClick,
+            shape = shape,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp)
+                .padding(horizontal = 8.dp, vertical = 18.dp)
                 .graphicsLayer {
-                    scaleX = pulse.first
-                    scaleY = pulse.first
+                    scaleX = scale
+                    scaleY = scale
                 },
         ) {
             Text(
@@ -177,6 +188,40 @@ private fun ReadingButton(onClick: () -> Unit, scale: Float, glow: Float) {
             )
         }
     }
+}
+
+@Composable
+fun IdleRadar(modifier: Modifier = Modifier.fillMaxWidth().height(210.dp)) {
+    val reduced = motionReduced()
+    if (reduced) {
+        RadarFace(
+            sweep = -90f,
+            pulse = 0.4f,
+            animateRings = false,
+            showSweep = false,
+            modifier = modifier,
+        )
+    } else {
+        SlowIdleRadar(modifier)
+    }
+}
+
+@Composable
+private fun SlowIdleRadar(modifier: Modifier) {
+    val transition = rememberInfiniteTransition(label = "idle-radar")
+    val pulse by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(4200, easing = LinearEasing)),
+        label = "idle-rings",
+    )
+    RadarFace(
+        sweep = -90f,
+        pulse = pulse,
+        animateRings = true,
+        showSweep = false,
+        modifier = modifier,
+    )
 }
 
 @Composable
@@ -208,10 +253,16 @@ private fun AnimatedRadarFace() {
 }
 
 @Composable
-private fun RadarFace(sweep: Float, pulse: Float, animateRings: Boolean) {
+private fun RadarFace(
+    sweep: Float,
+    pulse: Float,
+    animateRings: Boolean,
+    showSweep: Boolean = true,
+    modifier: Modifier = Modifier.fillMaxWidth().height(210.dp),
+) {
     val accent = MaterialTheme.colorScheme.primary
     val onSurface = MaterialTheme.colorScheme.onSurface
-    Box(modifier = Modifier.fillMaxWidth().height(210.dp), contentAlignment = Alignment.Center) {
+    Box(modifier = modifier.clipToBounds(), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             val center = Offset(size.width / 2f, size.height / 2f)
             val maxR = min(size.width, size.height) / 2f * 0.86f
@@ -234,27 +285,29 @@ private fun RadarFace(sweep: Float, pulse: Float, animateRings: Boolean) {
                     )
                 }
             }
-            val canvasSweep = sweep - 90f
-            drawArc(
-                color = accent.copy(alpha = 0.22f),
-                startAngle = canvasSweep - 26f,
-                sweepAngle = 26f,
-                useCenter = true,
-                topLeft = Offset(center.x - maxR, center.y - maxR),
-                size = Size(maxR * 2f, maxR * 2f),
-            )
-            val radians = Math.toRadians(canvasSweep.toDouble())
-            val tip = Offset(
-                center.x + maxR * cos(radians).toFloat(),
-                center.y + maxR * sin(radians).toFloat(),
-            )
-            drawLine(
-                color = accent,
-                start = center,
-                end = tip,
-                strokeWidth = 3.dp.toPx(),
-                cap = StrokeCap.Round,
-            )
+            if (showSweep) {
+                val canvasSweep = sweep - 90f
+                drawArc(
+                    color = accent.copy(alpha = 0.22f),
+                    startAngle = canvasSweep - 26f,
+                    sweepAngle = 26f,
+                    useCenter = true,
+                    topLeft = Offset(center.x - maxR, center.y - maxR),
+                    size = Size(maxR * 2f, maxR * 2f),
+                )
+                val radians = Math.toRadians(canvasSweep.toDouble())
+                val tip = Offset(
+                    center.x + maxR * cos(radians).toFloat(),
+                    center.y + maxR * sin(radians).toFloat(),
+                )
+                drawLine(
+                    color = accent,
+                    start = center,
+                    end = tip,
+                    strokeWidth = 3.dp.toPx(),
+                    cap = StrokeCap.Round,
+                )
+            }
             drawCircle(color = accent, radius = 6.dp.toPx(), center = center)
         }
         Icon(

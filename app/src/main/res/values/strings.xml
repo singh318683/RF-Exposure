@@ -9,6 +9,7 @@
     <string name="zone_moderate_line">Moderate — within limits but higher than usual</string>
     <string name="zone_high_line">High — getting close to the limit</string>
     <string name="get_my_reading">Get my reading</string>
+    <string name="tap_to_check">Tap to check what your body is absorbing right now</string>
     <string name="check_again">Check again</string>
     <string name="checking">Checking signals around you...</string>
     <string name="welcome_subtitle">Your Body\'s EMF Scanner</string>
