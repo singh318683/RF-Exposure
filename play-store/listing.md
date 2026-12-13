@@ -23,6 +23,11 @@ No account, no ads, no analytics and no internet permission. Location permission
 PLEASE NOTE
 Vikiran calculates estimates from your phone's signal readings. It is not a lab-grade or certified meter, it is not a medical device, and it makes no health claim. Some values rest on assumptions, especially the estimate for your own phone.
 
+SOURCES AND DISCLAIMER
+Vikiran is not affiliated with, endorsed by, or representing the FCC, the Department of Telecommunications (India) or any government body.
+FCC limits: https://www.fcc.gov/general/radio-frequency-safety-0
+India DoT limits: https://dot.gov.in/node/3777
+
 ## Play Console answers
 - App or game: App. Free.
 - Category: Tools
