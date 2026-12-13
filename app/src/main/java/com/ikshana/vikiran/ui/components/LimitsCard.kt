@@ -33,9 +33,9 @@ import com.ikshana.vikiran.ui.LimitRow
 import com.ikshana.vikiran.ui.highlightedLimitRows
 
 @Composable
-fun LimitsCard(percent: Double, standard: ExposureStandard) {
+fun LimitsCard(percent: Double?, standard: ExposureStandard) {
     var open by rememberSaveable { mutableStateOf(true) }
-    val highlighted = highlightedLimitRows(percent)
+    val highlighted = percent?.let(::highlightedLimitRows).orEmpty()
     val under = ExposureMath.ZONE_NORMAL_UNDER_PERCENT.toInt()
     val through = ExposureMath.ZONE_MODERATE_UNTIL_PERCENT.toInt()
     val india = standard == ExposureStandard.INDIA_DOT

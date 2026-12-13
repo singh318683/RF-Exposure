@@ -4,6 +4,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -15,14 +18,19 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -37,6 +45,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.ikshana.vikiran.R
 import com.ikshana.vikiran.scan.AppPermissions
+import com.ikshana.vikiran.ui.components.LimitsCard
 import com.ikshana.vikiran.ui.components.ZoneGlow
 import com.ikshana.vikiran.ui.screens.AboutScreen
 import com.ikshana.vikiran.ui.screens.DashboardScreen
@@ -62,6 +71,7 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
     val backStack by nav.currentBackStackEntryAsState()
     val route = backStack?.destination?.route ?: Routes.HOME
     val atHome = route == Routes.HOME
+    var showLimits by rememberSaveable { mutableStateOf(false) }
     val lifecycleOwner = LocalLifecycleOwner.current
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
@@ -118,8 +128,8 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
                 actions = {
                     LanguageSwitch()
                     if (atHome && ui.welcomeKnown && !ui.showWelcome) {
-                        IconButton(onClick = vm::showWelcomeAgain) {
-                            Icon(Icons.Rounded.Info, contentDescription = stringResource(R.string.what_is_this))
+                        IconButton(onClick = { showLimits = true }) {
+                            Icon(Icons.Rounded.Info, contentDescription = stringResource(R.string.limits_title))
                         }
                     }
                 },
@@ -183,6 +193,29 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
             }
         }
     }
+        if (showLimits) {
+            ModalBottomSheet(onDismissRequest = { showLimits = false }) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .navigationBarsPadding()
+                        .padding(horizontal = 20.dp)
+                        .padding(bottom = 24.dp),
+                ) {
+                    LimitsCard(
+                        percent = ui.dashboard.combinedPercent.takeIf { ui.readingPhase == ReadingPhase.READY },
+                        standard = ui.dashboard.standard,
+                    )
+                    TextButton(
+                        onClick = {
+                            showLimits = false
+                            vm.showWelcomeAgain()
+                        },
+                    ) { Text(stringResource(R.string.what_is_this)) }
+                }
+            }
+        }
         if (ui.showWelcome) {
             WelcomeScreens(standard = ui.dashboard.standard, onFinished = vm::finishWelcome)
         }

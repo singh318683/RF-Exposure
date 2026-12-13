@@ -24,7 +24,6 @@ import com.ikshana.vikiran.domain.DashboardState
 import com.ikshana.vikiran.ui.ReadingPhase
 import com.ikshana.vikiran.ui.resultMessageRes
 import com.ikshana.vikiran.ui.components.IdleRadar
-import com.ikshana.vikiran.ui.components.LimitsCard
 import com.ikshana.vikiran.ui.components.PulsingReadingButton
 import com.ikshana.vikiran.ui.components.RadarScan
 import com.ikshana.vikiran.ui.components.ResultReveal
@@ -61,7 +60,6 @@ fun DashboardScreen(
                     onAgain = onGetReading,
                     onStandard = onStandard,
                 )
-                LimitsCard(percent = state.combinedPercent, standard = state.standard)
                 Disclaimer(state.standard)
             }
         }
