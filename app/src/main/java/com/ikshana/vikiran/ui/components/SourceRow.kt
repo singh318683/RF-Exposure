@@ -17,6 +17,7 @@ import com.ikshana.vikiran.R
 import com.ikshana.vikiran.domain.ExposureMath
 import com.ikshana.vikiran.domain.ExposureStandard
 import com.ikshana.vikiran.domain.RfSource
+import com.ikshana.vikiran.domain.SignalStrength
 import com.ikshana.vikiran.ui.format.formatDbm
 import com.ikshana.vikiran.ui.format.formatMilliwattsPerSquareCm
 import com.ikshana.vikiran.ui.format.formatPlainPercent
@@ -26,6 +27,7 @@ import com.ikshana.vikiran.ui.format.wattsPerSquareMeterToMilliwattsPerSquareCm
 fun SourceRow(
     source: RfSource,
     standard: com.ikshana.vikiran.domain.ExposureStandard,
+    technical: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Surface(
@@ -45,11 +47,20 @@ fun SourceRow(
                     modifier = Modifier.weight(1f),
                 )
                 Text(
-                    text = formatDbm(source.signalDbm),
+                    text = stringResource(strengthRes(SignalStrength.of(source.category, source.signalKind, source.signalDbm))),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
+            Text(
+                text = shareOfLimit(source.referencePercent),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            if (!technical) return@Column
+            Text(
+                text = formatDbm(source.signalDbm),
+                style = MaterialTheme.typography.bodyMedium,
+            )
             Text(
                 text = buildString {
                     append(source.technology)
@@ -98,4 +109,17 @@ fun SourceRow(
             }
         }
     }
+}
+
+private fun strengthRes(strength: SignalStrength): Int = when (strength) {
+    SignalStrength.STRONG -> R.string.strength_strong
+    SignalStrength.MEDIUM -> R.string.strength_medium
+    SignalStrength.WEAK -> R.string.strength_weak
+}
+
+@Composable
+private fun shareOfLimit(percent: Double?): String = when {
+    percent == null -> stringResource(R.string.share_no_limit)
+    percent < 0.01 -> stringResource(R.string.share_tiny)
+    else -> stringResource(R.string.share_of_limit, formatPlainPercent(percent))
 }

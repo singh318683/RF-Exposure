@@ -33,6 +33,7 @@ import com.ikshana.vikiran.domain.DashboardState
 import com.ikshana.vikiran.domain.ExposureStandard
 import com.ikshana.vikiran.domain.PhoneSarSource
 import com.ikshana.vikiran.domain.RadioActivity
+import com.ikshana.vikiran.domain.SignalStrength
 import com.ikshana.vikiran.domain.SourceCategory
 import com.ikshana.vikiran.ui.StandardToggle
 import com.ikshana.vikiran.ui.components.LimitsCard
@@ -55,6 +56,8 @@ fun DetailsScreen(
 ) {
     val india = state.standard == ExposureStandard.INDIA_DOT
     val authority = stringResource(if (india) R.string.authority_india else R.string.authority_fcc)
+    var technical by rememberSaveable { mutableStateOf(false) }
+    var advanced by rememberSaveable { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.standard_label), style = MaterialTheme.typography.titleMedium)
         StandardToggle(selected = state.standard, onSelect = onStandard)
@@ -64,13 +67,19 @@ fun DetailsScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         LimitsCard(percent = state.combinedPercent, standard = state.standard)
-        SignalGroup(R.string.wifi_nearby, SourceCategory.WIFI, state, state.wifiPercent, authority)
-        SignalGroup(R.string.cell_towers, SourceCategory.CELLULAR, state, state.cellularPercent, authority)
-        SignalGroup(R.string.bluetooth_nearby, SourceCategory.BLUETOOTH, state, state.bluetoothPercent, authority)
+        SignalGroup(R.string.wifi_nearby, SourceCategory.WIFI, state, state.wifiPercent, authority, technical)
+        SignalGroup(R.string.cell_towers, SourceCategory.CELLULAR, state, state.cellularPercent, authority, technical)
+        SignalGroup(R.string.bluetooth_nearby, SourceCategory.BLUETOOTH, state, state.bluetoothPercent, authority, technical)
         FriendlyCard(
             title = stringResource(R.string.your_phone),
-            body = phoneLine(state, authority),
+            body = phoneSummary(state),
         )
+        TextButton(onClick = { technical = !technical }) {
+            Text(stringResource(if (technical) R.string.hide_technical else R.string.show_technical))
+        }
+        if (technical) {
+            Text(phoneLine(state, authority), style = MaterialTheme.typography.bodyMedium)
+        }
         Text(
             stringResource(if (india) R.string.india_limit_sentence else R.string.fcc_limit_sentence),
             style = MaterialTheme.typography.bodyMedium,
@@ -79,7 +88,16 @@ fun DetailsScreen(
         state.messages.forEach { message ->
             Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        PhoneNumbers(state, onSavePhone, onClearPhone)
+        TextButton(onClick = { advanced = !advanced }) {
+            Text(stringResource(R.string.advanced))
+            Icon(
+                imageVector = if (advanced) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                contentDescription = stringResource(if (advanced) R.string.collapse else R.string.expand),
+            )
+        }
+        if (advanced) {
+            PhoneNumbers(state, onSavePhone, onClearPhone)
+        }
         TextButton(onClick = onHow) { Text(stringResource(R.string.how_calculated)) }
         TextButton(onClick = onPermissions) { Text(stringResource(R.string.permissions)) }
         TextButton(onClick = onAbout) { Text(stringResource(R.string.about)) }
@@ -95,6 +113,7 @@ private fun SignalGroup(
     state: DashboardState,
     percent: Double,
     authority: String,
+    technical: Boolean,
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
     val sources = state.sources.filter { it.category == category }
@@ -122,7 +141,7 @@ private fun SignalGroup(
         }
     }
     if (open) {
-        sources.forEach { SourceRow(it, state.standard, Modifier.padding(start = 12.dp)) }
+        sources.forEach { SourceRow(it, state.standard, technical, Modifier.padding(start = 12.dp)) }
     }
 }
 
@@ -138,6 +157,24 @@ private fun FriendlyCard(title: String, body: String) {
             Text(body, style = MaterialTheme.typography.bodyLarge)
         }
     }
+}
+
+/** Two plain lines, plus a tip when the phone is likely to be working harder. */
+@Composable
+private fun phoneSummary(state: DashboardState): String {
+    val phone = state.ownPhone
+    val most = phone.percentOfLimit > state.outsidePercent
+    val lines = mutableListOf(
+        stringResource(if (most) R.string.phone_most else R.string.phone_less),
+        stringResource(R.string.phone_about_share, formatPlainPercent(phone.percentOfLimit)),
+    )
+    val weakTower = phone.servingSignalDbm?.let {
+        SignalStrength.of(SourceCategory.CELLULAR, phone.servingSignalKind, it) == SignalStrength.WEAK
+    } == true
+    if (weakTower || phone.activity == RadioActivity.IN_CALL) {
+        lines += stringResource(R.string.phone_tip)
+    }
+    return lines.joinToString("\n")
 }
 
 @Composable

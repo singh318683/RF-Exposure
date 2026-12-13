@@ -159,4 +159,17 @@
     <string name="app_settings">App settings</string>
     <string name="all_allowed">Everything Vikiran asked for is allowed.</string>
     <string name="mostly_own_phone">Mostly from your own phone. That part is based on assumptions, not measured.</string>
+    <string name="strength_strong">Strong</string>
+    <string name="strength_medium">Medium</string>
+    <string name="strength_weak">Weak</string>
+    <string name="share_of_limit">%1$s of the limit</string>
+    <string name="share_tiny">Less than 0.01% of the limit</string>
+    <string name="share_no_limit">No limit for this signal</string>
+    <string name="phone_most">Your phone is adding the most right now.</string>
+    <string name="phone_less">Your phone is adding less than the signals around you.</string>
+    <string name="phone_about_share">It\'s about %1$s of the limit.</string>
+    <string name="phone_tip">Tip: a weak tower signal makes your phone work harder. Speaker or earphones keep it away from your head.</string>
+    <string name="show_technical">Show technical details</string>
+    <string name="hide_technical">Hide technical details</string>
+    <string name="advanced">Advanced</string>
 </resources>

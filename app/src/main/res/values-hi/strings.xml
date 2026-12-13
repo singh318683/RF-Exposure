@@ -159,4 +159,17 @@
     <string name="app_settings">ऐप सेटिंग</string>
     <string name="all_allowed">Vikiran ने जो माँगा था, वह सब मिल गया है।</string>
     <string name="mostly_own_phone">ज़्यादातर हिस्सा आपके अपने फोन का है। यह हिस्सा अनुमानों पर आधारित है, मापा नहीं गया।</string>
+    <string name="strength_strong">तेज़</string>
+    <string name="strength_medium">मध्यम</string>
+    <string name="strength_weak">कमज़ोर</string>
+    <string name="share_of_limit">सीमा का %1$s</string>
+    <string name="share_tiny">सीमा का 0.01% से भी कम</string>
+    <string name="share_no_limit">इस सिग्नल की कोई सीमा नहीं है</string>
+    <string name="phone_most">इस समय सबसे ज़्यादा हिस्सा आपके फोन का है।</string>
+    <string name="phone_less">आपके फोन का हिस्सा आस-पास के सिग्नल से कम है।</string>
+    <string name="phone_about_share">यह सीमा का लगभग %1$s है।</string>
+    <string name="phone_tip">सुझाव: टावर का सिग्नल कमज़ोर हो तो फोन को ज़्यादा ज़ोर लगाना पड़ता है। स्पीकर या ईयरफोन से फोन सिर से दूर रहता है।</string>
+    <string name="show_technical">तकनीकी जानकारी दिखाएँ</string>
+    <string name="hide_technical">तकनीकी जानकारी छिपाएँ</string>
+    <string name="advanced">उन्नत</string>
 </resources>
