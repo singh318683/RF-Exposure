@@ -32,6 +32,9 @@ fun AboutScreen(standard: com.ikshana.vikiran.domain.ExposureStandard) {
         )
         Text(stringResource(R.string.about_health), style = MaterialTheme.typography.bodyLarge)
         Text(stringResource(R.string.about_privacy), style = MaterialTheme.typography.bodyLarge)
+        TextButton(onClick = { open(context, com.ikshana.vikiran.ui.PRIVACY_POLICY_URL) }) {
+            Text(stringResource(R.string.privacy_policy))
+        }
         Text(stringResource(R.string.about_electrosmart), style = MaterialTheme.typography.bodyLarge)
         TextButton(onClick = { open(context, ELECTROSMART) }) {
             Text(stringResource(R.string.electrosmart_link))

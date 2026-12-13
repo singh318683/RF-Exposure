@@ -12,6 +12,7 @@ import com.ikshana.vikiran.ui.format.formatSar
 import com.ikshana.vikiran.ui.format.wattsPerSquareMeterToMilliwattsPerSquareCm
 import com.ikshana.vikiran.ui.format.zoneLabel
 
+const val PRIVACY_POLICY_URL = "https://ikshana-solutions.com/privacy-vikiran"
 const val FCC_COMPLAINT_URL = "https://consumercomplaints.fcc.gov/hc/en-us"
 const val FCC_RF_SAFETY_URL = "https://www.fcc.gov/general/radio-frequency-safety-0"
 

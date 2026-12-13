@@ -32,6 +32,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -73,6 +74,7 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
     val atHome = route == Routes.HOME
     var showLimits by rememberSaveable { mutableStateOf(false) }
     val lifecycleOwner = LocalLifecycleOwner.current
+    val uriHandler = LocalUriHandler.current
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
     ) { vm.onPermissionResult() }
@@ -213,6 +215,9 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
                             vm.showWelcomeAgain()
                         },
                     ) { Text(stringResource(R.string.what_is_this)) }
+                    TextButton(onClick = { uriHandler.openUri(PRIVACY_POLICY_URL) }) {
+                        Text(stringResource(R.string.privacy_policy))
+                    }
                 }
             }
         }
