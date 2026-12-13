@@ -2,10 +2,16 @@ package com.ikshana.vikiran.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -17,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -57,46 +64,65 @@ fun DetailsScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         LimitsCard(percent = state.combinedPercent, standard = state.standard)
-        FriendlyCard(
-            title = stringResource(R.string.wifi_nearby),
-            body = categoryLine(state, SourceCategory.WIFI, state.wifiPercent, authority),
-        )
-        FriendlyCard(
-            title = stringResource(R.string.cell_towers),
-            body = categoryLine(state, SourceCategory.CELLULAR, state.cellularPercent, authority),
-        )
-        FriendlyCard(
-            title = stringResource(R.string.bluetooth_nearby),
-            body = categoryLine(state, SourceCategory.BLUETOOTH, state.bluetoothPercent, authority),
-        )
+        SignalGroup(R.string.wifi_nearby, SourceCategory.WIFI, state, state.wifiPercent, authority)
+        SignalGroup(R.string.cell_towers, SourceCategory.CELLULAR, state, state.cellularPercent, authority)
+        SignalGroup(R.string.bluetooth_nearby, SourceCategory.BLUETOOTH, state, state.bluetoothPercent, authority)
         FriendlyCard(
             title = stringResource(R.string.your_phone),
             body = phoneLine(state, authority),
         )
-        state.messages.forEach { message ->
-            Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        Text(stringResource(R.string.numbers), style = MaterialTheme.typography.titleLarge)
         Text(
             stringResource(if (india) R.string.india_limit_sentence else R.string.fcc_limit_sentence),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Text(
-            stringResource(R.string.vs_limit, authority),
-            style = MaterialTheme.typography.titleMedium,
-        )
-        if (state.sources.isEmpty()) {
-            Text(stringResource(R.string.no_nearby_signals), style = MaterialTheme.typography.bodyLarge)
-        } else {
-            state.sources.forEach { source ->
-                SourceRow(source, state.standard)
-            }
+        state.messages.forEach { message ->
+            Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         PhoneNumbers(state, onSavePhone, onClearPhone)
         TextButton(onClick = onHow) { Text(stringResource(R.string.how_calculated)) }
         TextButton(onClick = onPermissions) { Text(stringResource(R.string.permissions)) }
         TextButton(onClick = onAbout) { Text(stringResource(R.string.about)) }
+    }
+}
+
+/** A category summary that opens to show each of its signals, strongest share first. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SignalGroup(
+    titleRes: Int,
+    category: SourceCategory,
+    state: DashboardState,
+    percent: Double,
+    authority: String,
+) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    val sources = state.sources.filter { it.category == category }
+    Surface(
+        onClick = { open = !open },
+        enabled = sources.isNotEmpty(),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surface,
+        tonalElevation = 1.dp,
+    ) {
+        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(titleRes), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    categoryLine(state, category, percent, authority),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
+            if (sources.isNotEmpty()) {
+                Icon(
+                    imageVector = if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                    contentDescription = stringResource(if (open) R.string.collapse else R.string.expand),
+                )
+            }
+        }
+    }
+    if (open) {
+        sources.forEach { SourceRow(it, state.standard, Modifier.padding(start = 12.dp)) }
     }
 }
 
