@@ -30,7 +30,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.ikshana.vikiran.R
 import com.ikshana.vikiran.domain.DashboardState
+import com.ikshana.vikiran.domain.ExposureStandard
+import com.ikshana.vikiran.ui.DOT_EMF_PORTAL_URL
+import com.ikshana.vikiran.ui.DOT_NORMS_URL
 import com.ikshana.vikiran.ui.FCC_COMPLAINT_URL
 import com.ikshana.vikiran.ui.FCC_RF_SAFETY_URL
 import com.ikshana.vikiran.ui.buildFccReport
@@ -48,12 +53,15 @@ fun FccReportSheet(state: DashboardState, onDismiss: () -> Unit) {
     var note by rememberSaveable { mutableStateOf("") }
     val dateTime = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
         .format(Date(state.updatedAtMillis))
+    val india = state.standard == ExposureStandard.INDIA_DOT
     val report = buildFccReport(
         dateTime = dateTime,
         zone = state.zone,
         percent = state.combinedPercent,
-        sourceLines = state.sources.take(5).map(::sourceReportLine) + phoneReportLine(state.ownPhone.estimatedSarWkg),
+        sourceLines = state.sources.take(5).map { sourceReportLine(it, state.standard) } +
+            phoneReportLine(state.ownPhone.estimatedSarWkg, state.standard),
         note = note,
+        standard = state.standard,
     )
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
@@ -65,12 +73,15 @@ fun FccReportSheet(state: DashboardState, onDismiss: () -> Unit) {
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("Report to the FCC", style = MaterialTheme.typography.headlineSmall)
             Text(
-                "If you think a nearby source (like a tower or device) is giving off more than it should, you can file a complaint with the FCC. Note: this app's reading is calculated from your phone's signals and is not a certified measurement, so include it as supporting information.",
+                stringResource(if (india) R.string.report_sheet_dot else R.string.report_sheet_fcc),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+            Text(
+                stringResource(if (india) R.string.report_explain_dot else R.string.report_explain_fcc),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            Text("Report summary", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.report_summary), style = MaterialTheme.typography.titleMedium)
             SelectionContainer {
                 Text(
                     text = report,
@@ -84,40 +95,43 @@ fun FccReportSheet(state: DashboardState, onDismiss: () -> Unit) {
                 value = note,
                 onValueChange = { note = it },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Address or place (optional)") },
+                label = { Text(stringResource(R.string.address_optional)) },
                 minLines = 2,
             )
             Button(
                 onClick = {
                     copyReport(context, report)
-                    Toast.makeText(context, "Report copied", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.report_copied), Toast.LENGTH_SHORT).show()
                 },
                 modifier = Modifier.fillMaxWidth(),
-            ) { Text("Copy report") }
+            ) { Text(stringResource(R.string.copy_report)) }
             OutlinedButton(
                 onClick = {
                     val send = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
                         putExtra(Intent.EXTRA_TEXT, report)
                     }
-                    context.startActivity(Intent.createChooser(send, "Share report"))
+                    context.startActivity(Intent.createChooser(send, context.getString(R.string.share_report)))
                 },
                 modifier = Modifier.fillMaxWidth(),
-            ) { Text("Share") }
+            ) { Text(stringResource(R.string.share)) }
             Button(
                 onClick = {
                     copyReport(context, report)
-                    Toast.makeText(context, "Paste your report into the complaint form", Toast.LENGTH_LONG).show()
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(FCC_COMPLAINT_URL)))
+                    val hint = if (india) R.string.paste_hint_dot else R.string.paste_hint
+                    Toast.makeText(context, context.getString(hint), Toast.LENGTH_LONG).show()
+                    val url = if (india) DOT_EMF_PORTAL_URL else FCC_COMPLAINT_URL
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                 },
                 modifier = Modifier.fillMaxWidth(),
-            ) { Text("Open FCC complaint page") }
+            ) { Text(stringResource(if (india) R.string.open_tarang else R.string.open_fcc)) }
             TextButton(
                 onClick = {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(FCC_RF_SAFETY_URL)))
+                    val url = if (india) DOT_NORMS_URL else FCC_RF_SAFETY_URL
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                 },
                 modifier = Modifier.fillMaxWidth(),
-            ) { Text("Learn about FCC RF safety") }
+            ) { Text(stringResource(if (india) R.string.learn_dot else R.string.learn_fcc)) }
         }
     }
 }

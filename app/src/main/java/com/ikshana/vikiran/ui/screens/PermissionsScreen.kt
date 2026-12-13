@@ -18,8 +18,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
+import com.ikshana.vikiran.R
 import com.ikshana.vikiran.scan.PermissionGroup
 
 @Composable
@@ -44,20 +46,20 @@ fun PermissionsScreen(
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            "Vikiran asks only after you have read why. You can deny any of them. The screen keeps working and shows what it cannot measure.",
+            stringResource(R.string.perm_intro),
             style = MaterialTheme.typography.bodyLarge,
         )
         allGroups.forEach { group ->
-            val granted = missing.none { it.title == group.title }
+            val granted = missing.none { it.titleRes == group.titleRes }
             Surface(
                 shape = MaterialTheme.shapes.large,
                 color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 1.dp,
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(group.title, style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(group.titleRes), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        if (granted) "Allowed" else "Not allowed",
+                        stringResource(if (granted) R.string.allowed else R.string.not_allowed),
                         color = if (granted) {
                             MaterialTheme.colorScheme.primary
                         } else {
@@ -65,13 +67,13 @@ fun PermissionsScreen(
                         },
                         style = MaterialTheme.typography.labelLarge,
                     )
-                    Text(group.reason, style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(group.reasonRes), style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }
         if (permanentlyDenied) {
             Text(
-                "Android will not show the request again. Turn the permissions on in system settings.",
+                stringResource(R.string.perm_settings_hint),
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
@@ -82,7 +84,7 @@ fun PermissionsScreen(
                     if (needed.isNotEmpty()) launcher.launch(needed)
                 },
                 modifier = Modifier.fillMaxWidth(),
-            ) { Text("Allow") }
+            ) { Text(stringResource(R.string.allow)) }
             OutlinedButton(
                 onClick = {
                     val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
@@ -91,9 +93,9 @@ fun PermissionsScreen(
                     context.startActivity(intent)
                 },
                 modifier = Modifier.fillMaxWidth(),
-            ) { Text("App settings") }
+            ) { Text(stringResource(R.string.app_settings)) }
         } else {
-            Text("Everything Vikiran asked for is allowed.", style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.all_allowed), style = MaterialTheme.typography.bodyLarge)
         }
     }
 }

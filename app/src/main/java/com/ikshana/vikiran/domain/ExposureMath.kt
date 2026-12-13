@@ -149,6 +149,61 @@ object ExposureMath {
         fccGeneralPopulationPowerDensityMwPerCm2(frequencyHz)?.times(10.0)
 
     /**
+     * India DoT general-public power-density limits for towers and other
+     * outside sources. From 1 September 2012 these are one-tenth of the
+     * ICNIRP 1998 general-public reference levels.
+     *
+     * Published table (TEC/TP/EMF/001/03.DEC.2012, repeated in TEC 13019:2021,
+     * and confirmed by DoT OM 17-63/2011-CS-III of 27 Feb 2014):
+     *   400–2000 MHz: f/2000 W/m², f in MHz
+     *   2–300 GHz:    1 W/m²
+     * PIB, Ministry of Communications, 31 Aug 2012:
+     * https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=87152
+     *
+     * The printed DoT table starts at 400 MHz. ICNIRP 1998 sets 2 W/m² from
+     * 10–400 MHz, so the same one-tenth rule is 0.2 W/m² there.
+     *
+     * 1 W/m² = 0.1 mW/cm², so the values in mW/cm² are:
+     *   10–400 MHz:      0.02
+     *   400–2000 MHz:    f/20000
+     *   2000–300000 MHz: 0.1
+     * 900 MHz is 0.45 W/m² (0.045 mW/cm²). 1800 MHz is 0.9 W/m² (0.09 mW/cm²).
+     * At 2000 MHz, f/2000 is already 1 W/m², so the two rows meet.
+     */
+    fun indiaDotGeneralPopulationPowerDensityMwPerCm2(frequencyHz: Double): Double? {
+        val mhz = frequencyHz / 1_000_000.0
+        return when {
+            mhz < 10.0 -> null
+            mhz <= 400.0 -> 0.02
+            mhz <= 2_000.0 -> mhz / 20_000.0
+            mhz <= 300_000.0 -> 0.1
+            else -> null
+        }
+    }
+
+    fun indiaDotGeneralPopulationPowerDensityWm2(frequencyHz: Double): Double? =
+        indiaDotGeneralPopulationPowerDensityMwPerCm2(frequencyHz)?.times(10.0)
+
+    fun powerDensityLimitWm2(frequencyHz: Double, standard: ExposureStandard): Double? = when (standard) {
+        ExposureStandard.FCC -> fccGeneralPopulationPowerDensityWm2(frequencyHz)
+        ExposureStandard.INDIA_DOT -> indiaDotGeneralPopulationPowerDensityWm2(frequencyHz)
+    }
+
+    fun powerDensityLimitMwPerCm2(frequencyHz: Double, standard: ExposureStandard): Double? = when (standard) {
+        ExposureStandard.FCC -> fccGeneralPopulationPowerDensityMwPerCm2(frequencyHz)
+        ExposureStandard.INDIA_DOT -> indiaDotGeneralPopulationPowerDensityMwPerCm2(frequencyHz)
+    }
+
+    fun densityPercentOfLimit(
+        densityWm2: Double,
+        frequencyHz: Double,
+        standard: ExposureStandard = ExposureStandard.FCC,
+    ): Double {
+        val limit = powerDensityLimitWm2(frequencyHz, standard) ?: return Double.NaN
+        return densityWm2 / limit * 100.0
+    }
+
+    /**
      * Electric-field column of the same FCC table, V/m.
      * The column is blank from 300 MHz up; power density is the limit there.
      */

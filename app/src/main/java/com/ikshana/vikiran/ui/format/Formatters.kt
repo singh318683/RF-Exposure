@@ -13,7 +13,10 @@ import kotlin.math.roundToInt
 
 /** "2% of the FCC safe limit" for the headline under the zone word. */
 fun formatFccSafeLimitLine(percent: Double): String =
-    "${formatPlainPercent(percent)} of the FCC safe limit"
+    formatSafeLimitLine(percent, "FCC")
+
+fun formatSafeLimitLine(percent: Double, authority: String): String =
+    "${formatPlainPercent(percent)} of the $authority safe limit"
 
 /**
  * A short percent for FCC comparisons. Whole numbers stay whole (2% not 2.0%).
@@ -50,9 +53,12 @@ fun formatMilliwattsPerSquareCm(milliwattsPerSquareCm: Double): String {
     return "$number mW/cm²"
 }
 
-/** Phone calculated value next to the FCC 1.6 W/kg limit, plus the percent. */
-fun formatPhoneFccComparison(sarWkg: Double, percentOfLimit: Double): String =
-    "${formatSar(sarWkg)} of 1.6 W/kg FCC limit · ${formatPlainPercent(percentOfLimit)}"
+/** Phone calculated value next to the 1.6 W/kg limit, plus the percent. */
+fun formatPhoneFccComparison(
+    sarWkg: Double,
+    percentOfLimit: Double,
+    authority: String = "FCC",
+): String = "${formatSar(sarWkg)} of 1.6 W/kg $authority limit · ${formatPlainPercent(percentOfLimit)}"
 
 /**
  * Outside signal in mW/cm² next to the FCC general-population limit for that
@@ -63,12 +69,13 @@ fun formatOutsideFccComparison(
     limitMilliwattsPerSquareCm: Double,
     percentOfLimit: Double,
     band: String,
+    authority: String = "FCC",
 ): String {
     val value = formatMilliwattsPerSquareCm(
         wattsPerSquareMeterToMilliwattsPerSquareCm(powerDensityWattsPerSquareMeter),
     )
     val limit = formatMilliwattsPerSquareCm(limitMilliwattsPerSquareCm)
-    return "$value of $limit FCC limit · ${formatPlainPercent(percentOfLimit)} · $band"
+    return "$value of $limit $authority limit · ${formatPlainPercent(percentOfLimit)} · $band"
 }
 
 fun fccOutsideLimitMilliwattsPerSquareCm(frequencyHz: Double): Double? =

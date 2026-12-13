@@ -21,8 +21,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ikshana.vikiran.R
 import com.ikshana.vikiran.domain.DashboardState
-import com.ikshana.vikiran.domain.ExposureMath
 import com.ikshana.vikiran.ui.ReadingPhase
+import com.ikshana.vikiran.ui.resultMessageRes
 import com.ikshana.vikiran.ui.components.IdleRadar
 import com.ikshana.vikiran.ui.components.LimitsCard
 import com.ikshana.vikiran.ui.components.PulsingReadingButton
@@ -35,6 +35,7 @@ fun DashboardScreen(
     phase: ReadingPhase,
     onGetReading: () -> Unit,
     onDetails: () -> Unit,
+    onStandard: (com.ikshana.vikiran.domain.ExposureStandard) -> Unit,
 ) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -42,7 +43,7 @@ fun DashboardScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         when (phase) {
-            ReadingPhase.IDLE -> IdleHome(onGetReading = onGetReading)
+            ReadingPhase.IDLE -> IdleHome(onGetReading = onGetReading, standard = state.standard)
             ReadingPhase.CHECKING -> {
                 RadarScan(state)
                 Text(
@@ -50,24 +51,29 @@ fun DashboardScreen(
                     style = MaterialTheme.typography.titleLarge,
                     textAlign = TextAlign.Center,
                 )
-                Disclaimer()
+                Disclaimer(state.standard)
             }
             ReadingPhase.READY -> {
                 ResultReveal(
                     state = state,
-                    message = ExposureMath.plainResult(state.combinedPercent),
+                    message = stringResource(resultMessageRes(state)),
                     onDetails = onDetails,
                     onAgain = onGetReading,
+                    onStandard = onStandard,
                 )
-                LimitsCard(percent = state.combinedPercent)
-                Disclaimer()
+                LimitsCard(percent = state.combinedPercent, standard = state.standard)
+                Disclaimer(state.standard)
             }
         }
     }
 }
 
 @Composable
-fun IdleHome(onGetReading: () -> Unit, modifier: Modifier = Modifier) {
+fun IdleHome(
+    onGetReading: () -> Unit,
+    standard: com.ikshana.vikiran.domain.ExposureStandard,
+    modifier: Modifier = Modifier,
+) {
     BoxWithConstraints(modifier.fillMaxSize()) {
         val viewport = maxHeight
         Column(
@@ -105,16 +111,17 @@ fun IdleHome(onGetReading: () -> Unit, modifier: Modifier = Modifier) {
                     PulsingReadingButton(onClick = onGetReading)
                     Spacer(Modifier.weight(0.7f))
                 }
-                Disclaimer()
+                Disclaimer(standard)
             }
         }
     }
 }
 
 @Composable
-private fun Disclaimer() {
+private fun Disclaimer(standard: com.ikshana.vikiran.domain.ExposureStandard) {
+    val india = standard == com.ikshana.vikiran.domain.ExposureStandard.INDIA_DOT
     Text(
-        text = stringResource(R.string.honesty),
+        text = stringResource(if (india) R.string.honesty_india else R.string.honesty),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,

@@ -72,7 +72,10 @@ private val BannerGlow = Color(0xFF1C6B62)
 private val BannerText = Color(0xFFF4FBF9)
 
 @Composable
-fun WelcomeScreens(onFinished: () -> Unit) {
+fun WelcomeScreens(
+    standard: com.ikshana.vikiran.domain.ExposureStandard,
+    onFinished: () -> Unit,
+) {
     val pagerState = rememberPagerState(pageCount = { 2 })
     val scope = rememberCoroutineScope()
     val reduced = motionReduced()
@@ -86,7 +89,7 @@ fun WelcomeScreens(onFinished: () -> Unit) {
             if (index == 0) {
                 BannerPage()
             } else {
-                ExplainPage()
+                ExplainPage(standard)
             }
         }
         if (page == 0) {
@@ -295,7 +298,7 @@ private fun RingCanvas(pulse: Float, animate: Boolean) {
 }
 
 @Composable
-private fun ExplainPage() {
+private fun ExplainPage(standard: com.ikshana.vikiran.domain.ExposureStandard) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -312,23 +315,35 @@ private fun ExplainPage() {
             fontWeight = FontWeight.Bold,
         )
         Text(
-            text = stringResource(R.string.what_is_this_body),
+            text = stringResource(
+                if (standard == com.ikshana.vikiran.domain.ExposureStandard.INDIA_DOT) {
+                    R.string.what_is_this_body_india
+                } else {
+                    R.string.what_is_this_body
+                },
+            ),
             style = MaterialTheme.typography.bodyLarge,
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            SourceIcon(Icons.Rounded.Wifi, "Wi-Fi")
-            SourceIcon(Icons.Rounded.Bluetooth, "Bluetooth")
-            SourceIcon(Icons.Rounded.CellTower, "Towers")
-            SourceIcon(Icons.Rounded.Smartphone, "Your phone")
+            SourceIcon(Icons.Rounded.Wifi, stringResource(R.string.wifi))
+            SourceIcon(Icons.Rounded.Bluetooth, stringResource(R.string.bluetooth))
+            SourceIcon(Icons.Rounded.CellTower, stringResource(R.string.towers_short))
+            SourceIcon(Icons.Rounded.Smartphone, stringResource(R.string.your_phone))
         }
         ZoneLine(ExposureZone.NORMAL, R.string.zone_normal_line)
         ZoneLine(ExposureZone.MODERATE, R.string.zone_moderate_line)
         ZoneLine(ExposureZone.HIGH, R.string.zone_high_line)
         Text(
-            text = stringResource(R.string.honesty),
+            text = stringResource(
+                if (standard == com.ikshana.vikiran.domain.ExposureStandard.INDIA_DOT) {
+                    R.string.honesty_india
+                } else {
+                    R.string.honesty
+                },
+            ),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

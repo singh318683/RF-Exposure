@@ -12,13 +12,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.ikshana.vikiran.R
+import com.ikshana.vikiran.domain.ExposureMath
+import com.ikshana.vikiran.domain.ExposureStandard
 import com.ikshana.vikiran.domain.RfSource
-import com.ikshana.vikiran.ui.format.fccOutsideLimitMilliwattsPerSquareCm
 import com.ikshana.vikiran.ui.format.formatDbm
-import com.ikshana.vikiran.ui.format.formatOutsideFccComparison
+import com.ikshana.vikiran.ui.format.formatMilliwattsPerSquareCm
+import com.ikshana.vikiran.ui.format.formatPlainPercent
+import com.ikshana.vikiran.ui.format.wattsPerSquareMeterToMilliwattsPerSquareCm
 
 @Composable
-fun SourceRow(source: RfSource, modifier: Modifier = Modifier) {
+fun SourceRow(
+    source: RfSource,
+    standard: com.ikshana.vikiran.domain.ExposureStandard,
+    modifier: Modifier = Modifier,
+) {
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
@@ -46,7 +55,7 @@ fun SourceRow(source: RfSource, modifier: Modifier = Modifier) {
                     append(source.technology)
                     append(" · ")
                     append(source.band)
-                    if (source.registered) append(" · Serving")
+                    if (source.registered) append(" · ${stringResource(R.string.serving)}")
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -54,12 +63,24 @@ fun SourceRow(source: RfSource, modifier: Modifier = Modifier) {
             val density = source.powerDensityWm2
             val percent = source.referencePercent
             val frequencyHz = source.frequencyHz
-            val limit = frequencyHz?.let { fccOutsideLimitMilliwattsPerSquareCm(it) }
+            val limit = frequencyHz?.let { ExposureMath.powerDensityLimitMwPerCm2(it, standard) }
+            val authority = if (standard == ExposureStandard.INDIA_DOT) {
+                stringResource(R.string.authority_india)
+            } else {
+                stringResource(R.string.authority_fcc)
+            }
             Text(
                 text = if (density != null && percent != null && limit != null) {
-                    formatOutsideFccComparison(density, limit, percent, source.band)
+                    stringResource(
+                        R.string.outside_comparison,
+                        formatMilliwattsPerSquareCm(wattsPerSquareMeterToMilliwattsPerSquareCm(density)),
+                        formatMilliwattsPerSquareCm(limit),
+                        authority,
+                        formatPlainPercent(percent),
+                        source.band,
+                    )
                 } else {
-                    "${source.band}. No FCC limit for this frequency."
+                    stringResource(R.string.no_limit_for_frequency, source.band, authority)
                 },
                 style = MaterialTheme.typography.bodyMedium,
             )

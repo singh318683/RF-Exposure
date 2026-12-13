@@ -24,17 +24,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.ikshana.vikiran.R
 import com.ikshana.vikiran.domain.ExposureMath
+import com.ikshana.vikiran.domain.ExposureStandard
 import com.ikshana.vikiran.ui.LimitRow
 import com.ikshana.vikiran.ui.highlightedLimitRows
 
 @Composable
-fun LimitsCard(percent: Double) {
+fun LimitsCard(percent: Double, standard: ExposureStandard) {
     var open by rememberSaveable { mutableStateOf(true) }
     val highlighted = highlightedLimitRows(percent)
     val under = ExposureMath.ZONE_NORMAL_UNDER_PERCENT.toInt()
     val through = ExposureMath.ZONE_MODERATE_UNTIL_PERCENT.toInt()
+    val india = standard == ExposureStandard.INDIA_DOT
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
@@ -51,13 +55,13 @@ fun LimitsCard(percent: Double) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "What do the limits mean?",
+                    text = stringResource(R.string.limits_title),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                 )
                 Icon(
                     imageVector = if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                    contentDescription = if (open) "Collapse" else "Expand",
+                    contentDescription = stringResource(if (open) R.string.collapse else R.string.expand),
                 )
             }
             if (open) {
@@ -66,31 +70,31 @@ fun LimitsCard(percent: Double) {
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        text = "The FCC limit is the most radio-wave energy the US safety regulator allows for the public. The only proven effect of radio waves on the body is slight warming of tissue, like a tiny bit of heat. The FCC limit is set about 50 times below the level where that warming starts.",
+                        text = stringResource(if (india) R.string.limits_intro_india else R.string.limits_intro_fcc),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
                     )
                     MeaningRow(
-                        title = "Normal (under $under% of the limit)",
-                        body = "Nothing to do.",
+                        title = stringResource(R.string.limit_normal_title, under),
+                        body = stringResource(R.string.limit_normal_body),
                         highlighted = LimitRow.NORMAL in highlighted,
                         zone = com.ikshana.vikiran.domain.ExposureZone.NORMAL,
                     )
                     MeaningRow(
-                        title = "Moderate ($under–$through%)",
-                        body = "Still safe. Usually from a weak signal making your phone work harder, or being close to a router. Tip: use speaker or earphones for long calls.",
+                        title = stringResource(R.string.limit_moderate_title, under, through),
+                        body = stringResource(R.string.limit_moderate_body),
                         highlighted = LimitRow.MODERATE in highlighted,
                         zone = com.ikshana.vikiran.domain.ExposureZone.MODERATE,
                     )
                     MeaningRow(
-                        title = "High (over $through%)",
-                        body = "Still under the limit, but closer than usual. Tips: use speaker or earphones, keep the phone away from your body, and move to a better signal.",
+                        title = stringResource(R.string.limit_high_title, through),
+                        body = stringResource(R.string.limit_high_body),
                         highlighted = LimitRow.HIGH in highlighted,
                         zone = com.ikshana.vikiran.domain.ExposureZone.HIGH,
                     )
                     MeaningRow(
-                        title = "Over 100%",
-                        body = "Above the FCC limit. Because of the large safety margin this is not an immediate danger, but it's best to reduce exposure: move away from the source, use speaker, and keep the phone off your body.",
+                        title = stringResource(R.string.limit_over_title),
+                        body = stringResource(if (india) R.string.limit_over_india else R.string.limit_over_fcc),
                         highlighted = LimitRow.OVER_LIMIT in highlighted,
                         zone = com.ikshana.vikiran.domain.ExposureZone.HIGH,
                     )

@@ -2,15 +2,22 @@ package com.ikshana.vikiran.ui
 
 import android.app.Application
 import android.content.pm.PackageManager
+import android.telephony.TelephonyManager
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.ikshana.vikiran.R
 import com.ikshana.vikiran.data.OnboardingStore
 import com.ikshana.vikiran.data.SarLoader
+import com.ikshana.vikiran.data.StandardStore
 import com.ikshana.vikiran.data.UserSarStore
 import com.ikshana.vikiran.domain.DashboardState
 import com.ikshana.vikiran.domain.ExposureAssembler
+import com.ikshana.vikiran.domain.ExposureStandard
+import com.ikshana.vikiran.domain.ExposureStandardRules
 import com.ikshana.vikiran.domain.SarInput
+import com.ikshana.vikiran.domain.StandardChoice
+import java.util.Locale
 import com.ikshana.vikiran.scan.AppPermissions
 import com.ikshana.vikiran.scan.LiveExposureMonitor
 import com.ikshana.vikiran.scan.PermissionGroup
@@ -35,8 +42,10 @@ data class UiState(
 class ExposureViewModel(app: Application) : AndroidViewModel(app) {
     private val catalog = SarLoader.load(app)
     private val store = UserSarStore(app)
+    private val standards = StandardStore(app)
     private val onboarding = OnboardingStore(app)
     private val monitor = LiveExposureMonitor(app)
+    private val country = MutableStateFlow(readCountries())
     private val asked = MutableStateFlow(false)
     private val permissionTick = MutableStateFlow(0)
     private val readingPhase = MutableStateFlow(ReadingPhase.IDLE)
@@ -46,6 +55,24 @@ class ExposureViewModel(app: Application) : AndroidViewModel(app) {
         onboarding.seen.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     private val replayWelcome = MutableStateFlow(false)
 
+    private val standardChoice = standards.choice.stateIn(
+        viewModelScope,
+        SharingStarted.Eagerly,
+        StandardChoice.AUTO,
+    )
+    private val resolvedStandard = combine(standardChoice, country) { choice, codes ->
+        ExposureStandardRules.resolve(choice, codes.networkIso, codes.simIso, codes.localeCountry)
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.Eagerly,
+        ExposureStandardRules.resolve(
+            StandardChoice.AUTO,
+            country.value.networkIso,
+            country.value.simIso,
+            country.value.localeCountry,
+        ),
+    )
+
     val ui: StateFlow<UiState> = combine(
         combine(
             monitor.scans,
@@ -54,19 +81,17 @@ class ExposureViewModel(app: Application) : AndroidViewModel(app) {
             permissionTick,
             readingPhase,
         ) { raw, custom, askedNow, _, phase ->
-            UiState(
-                dashboard = ExposureAssembler.assemble(raw, catalog, custom),
-                missingPermissions = missingGroups(),
-                permissionRequestAttempted = askedNow,
-                readingPhase = phase,
-                welcomeKnown = false,
-                showWelcome = false,
-            )
+            ReadingSlice(raw, custom, askedNow, phase)
         },
         welcomeSeen,
         replayWelcome,
-    ) { base, seen, replay ->
-        base.copy(
+        resolvedStandard,
+    ) { slice, seen, replay, standard ->
+        UiState(
+            dashboard = ExposureAssembler.assemble(slice.raw, catalog, slice.custom, standard),
+            missingPermissions = missingGroups(),
+            permissionRequestAttempted = slice.asked,
+            readingPhase = slice.phase,
             welcomeKnown = seen != null,
             showWelcome = shouldShowWelcome(seen, replay) == true,
         )
@@ -74,7 +99,12 @@ class ExposureViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope,
         SharingStarted.WhileSubscribed(5_000),
         UiState(
-            dashboard = ExposureAssembler.assemble(monitor.scans.value, catalog, null),
+            dashboard = ExposureAssembler.assemble(
+                monitor.scans.value,
+                catalog,
+                null,
+                resolvedStandard.value,
+            ),
             missingPermissions = missingGroups(),
             permissionRequestAttempted = false,
             readingPhase = ReadingPhase.IDLE,
@@ -82,6 +112,17 @@ class ExposureViewModel(app: Application) : AndroidViewModel(app) {
             showWelcome = false,
         ),
     )
+
+    fun setStandard(standard: ExposureStandard) {
+        viewModelScope.launch {
+            standards.setChoice(
+                when (standard) {
+                    ExposureStandard.FCC -> StandardChoice.FCC
+                    ExposureStandard.INDIA_DOT -> StandardChoice.INDIA_DOT
+                },
+            )
+        }
+    }
 
     fun showWelcomeAgain() {
         replayWelcome.value = true
@@ -93,6 +134,7 @@ class ExposureViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun onForeground() {
+        country.value = readCountries()
         permissionTick.value += 1
         if (readingPhase.value == ReadingPhase.CHECKING) {
             monitor.start(viewModelScope)
@@ -133,16 +175,24 @@ class ExposureViewModel(app: Application) : AndroidViewModel(app) {
         missingGroups().flatMap { it.permissions }.distinct().toTypedArray()
 
     fun saveSar(headText: String, bodyText: String): String? {
+        val max = SarInput.MAX_W_KG.toInt()
         val head = SarInput.parse(headText)
-            ?: return "Enter a head SAR greater than 0 and at most ${SarInput.MAX_W_KG.toInt()} W/kg."
+            ?: return getApplication<Application>().getString(R.string.sar_head_error, max)
         val body = SarInput.parse(bodyText)
-            ?: return "Enter a body SAR greater than 0 and at most ${SarInput.MAX_W_KG.toInt()} W/kg."
+            ?: return getApplication<Application>().getString(R.string.sar_body_error, max)
         viewModelScope.launch { store.save(head, body) }
         return null
     }
 
     fun clearSar() {
         viewModelScope.launch { store.clear() }
+    }
+
+    private fun readCountries(): CountryCodes {
+        val telephony = getApplication<Application>().getSystemService(TelephonyManager::class.java)
+        val network = runCatching { telephony?.networkCountryIso }.getOrNull()
+        val sim = runCatching { telephony?.simCountryIso }.getOrNull()
+        return CountryCodes(network, sim, Locale.getDefault().country)
     }
 
     private fun missingGroups(): List<PermissionGroup> {
@@ -158,3 +208,16 @@ class ExposureViewModel(app: Application) : AndroidViewModel(app) {
         monitor.stop()
     }
 }
+
+private data class CountryCodes(
+    val networkIso: String?,
+    val simIso: String?,
+    val localeCountry: String?,
+)
+
+private data class ReadingSlice(
+    val raw: com.ikshana.vikiran.domain.RawScan,
+    val custom: com.ikshana.vikiran.domain.CustomSar?,
+    val asked: Boolean,
+    val phase: ReadingPhase,
+)

@@ -4,7 +4,9 @@ Vikiran is an Android app from Ikshana Solutions. It calculates EMF exposure rea
 
 The launcher name is **Vikiran**. The full name is **Vikiran: EMF Body Exposure**. The app opens with a short explanation and a **Get my reading** button. After a few seconds of checking, the main screen shows one word — Normal, Moderate, or High — and one sentence. **Check again** repeats the scan. Numbers sit behind **See details**.
 
-Calculated from your phone's signals using FCC formulas. Close, but not a lab-grade meter. Vikiran makes no health claim.
+Calculated from your phone's signals using the selected safety standard. Close, but not a lab-grade meter. Vikiran makes no health claim.
+
+The result screen has a Standard control: FCC (USA) or India (DoT). Until you pick one, the app follows the network country, then the SIM country, then the phone language: India uses DoT, every other country uses FCC. Outside signals are compared with that standard's power-density limit. The phone limit stays 1.6 W/kg over 1 g either way, labeled with the selected authority. India's tower limits are one-tenth of the ICNIRP 1998 general-public levels (DoT, from 1 September 2012): 0.2 W/m² from 10–400 MHz, f/2000 W/m² from 400–2000 MHz, and 1 W/m² from 2–300 GHz. A reading beyond Normal can be reported to the FCC, or, on the India standard, to DoT through Tarang Sanchar. The app language can be English or Hindi.
 
 Package id: `com.ikshana.vikiran`. Version 1.0.0 (versionCode 1). Minimum Android 8.0 (API 26). Target and compile SDK 35. No ads, no analytics, and no network permission. Measurements are not uploaded.
 

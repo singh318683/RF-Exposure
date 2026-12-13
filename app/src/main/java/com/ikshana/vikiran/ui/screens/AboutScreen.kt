@@ -19,39 +19,31 @@ private const val ELECTROSMART = "https://github.com/arnaudlegout/electrosmart"
 private const val FCC_MPE = "https://www.ecfr.gov/current/title-47/section-1.1310"
 
 @Composable
-fun AboutScreen() {
+fun AboutScreen(standard: com.ikshana.vikiran.domain.ExposureStandard) {
     val context = LocalContext.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.full_title), style = MaterialTheme.typography.headlineSmall)
-        Text("Ikshana Solutions", style = MaterialTheme.typography.titleMedium)
-        Text("Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
-        Text(stringResource(R.string.honesty), style = MaterialTheme.typography.bodyLarge)
+        val india = standard == com.ikshana.vikiran.domain.ExposureStandard.INDIA_DOT
+        Text(stringResource(R.string.company), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.version_line, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE))
         Text(
-            "It does not say anything about health. A dedicated meter is the right tool for a precise reading.",
+            stringResource(if (india) R.string.honesty_india else R.string.honesty),
             style = MaterialTheme.typography.bodyLarge,
         )
-        Text(
-            "Checks run only while the app is open. Numbers you type stay on this phone. There are no ads, no analytics, and no account. Nothing is uploaded.",
-            style = MaterialTheme.typography.bodyLarge,
-        )
-        Text(
-            "Nearby signals are calculated with the simple-antenna method used by ElectroSmart (Inria, Arnaud Legout), BSD 3-Clause. Vikiran reimplements that method and does not include ElectroSmart's code.",
-            style = MaterialTheme.typography.bodyLarge,
-        )
+        Text(stringResource(R.string.about_health), style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(R.string.about_privacy), style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(R.string.about_electrosmart), style = MaterialTheme.typography.bodyLarge)
         TextButton(onClick = { open(context, ELECTROSMART) }) {
-            Text("ElectroSmart on GitHub")
+            Text(stringResource(R.string.electrosmart_link))
         }
         Text(
-            "The limits are the US FCC general-population rules: power density in 47 CFR 1.1310, and 1.6 W/kg over 1 g for the phone (47 CFR 2.1093).",
+            stringResource(if (india) R.string.about_limits_india else R.string.about_limits_fcc),
             style = MaterialTheme.typography.bodyLarge,
         )
-        TextButton(onClick = { open(context, FCC_MPE) }) {
-            Text("FCC exposure limits")
+        TextButton(onClick = { open(context, if (india) com.ikshana.vikiran.ui.DOT_NORMS_URL else FCC_MPE) }) {
+            Text(stringResource(if (india) R.string.dot_norms_link else R.string.fcc_limits_link))
         }
-        Text(
-            "Vikiran looks up this phone's published rating from the model number. If your model is not in the list yet, you can type the head and body numbers under See details. You do not have to.",
-            style = MaterialTheme.typography.bodyLarge,
-        )
+        Text(stringResource(R.string.about_lookup), style = MaterialTheme.typography.bodyLarge)
     }
 }
 

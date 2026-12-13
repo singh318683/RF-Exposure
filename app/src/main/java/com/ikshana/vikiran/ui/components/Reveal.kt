@@ -66,9 +66,11 @@ import com.ikshana.vikiran.domain.DashboardState
 import com.ikshana.vikiran.domain.ExposureZone
 import com.ikshana.vikiran.ui.theme.HighColor
 import com.ikshana.vikiran.domain.SourceCategory
-import com.ikshana.vikiran.ui.format.formatFccSafeLimitLine
-import com.ikshana.vikiran.ui.format.zoneLabel
+import com.ikshana.vikiran.domain.ExposureStandard
+import com.ikshana.vikiran.ui.StandardToggle
+import com.ikshana.vikiran.ui.format.formatPlainPercent
 import com.ikshana.vikiran.ui.gaugeFraction
+import com.ikshana.vikiran.ui.zoneNameRes
 import com.ikshana.vikiran.ui.theme.ModerateColor
 import com.ikshana.vikiran.ui.theme.NormalColor
 import kotlinx.coroutines.delay
@@ -326,10 +328,10 @@ private data class SourceCue(val label: String, val found: Boolean)
 @Composable
 private fun SourceChecklist(state: DashboardState, reduced: Boolean) {
     val cues = listOf(
-        SourceCue("Wi-Fi", state.sources.any { it.category == SourceCategory.WIFI }),
-        SourceCue("Bluetooth", state.sources.any { it.category == SourceCategory.BLUETOOTH }),
-        SourceCue("Mobile towers", state.sources.any { it.category == SourceCategory.CELLULAR }),
-        SourceCue("Your phone", true),
+        SourceCue(stringResource(R.string.wifi), state.sources.any { it.category == SourceCategory.WIFI }),
+        SourceCue(stringResource(R.string.bluetooth), state.sources.any { it.category == SourceCategory.BLUETOOTH }),
+        SourceCue(stringResource(R.string.towers), state.sources.any { it.category == SourceCategory.CELLULAR }),
+        SourceCue(stringResource(R.string.your_phone), true),
     )
     var shown by remember { mutableIntStateOf(if (reduced) cues.size else 0) }
     LaunchedEffect(reduced) {
@@ -401,6 +403,7 @@ fun ResultReveal(
     message: String,
     onDetails: () -> Unit,
     onAgain: () -> Unit,
+    onStandard: (com.ikshana.vikiran.domain.ExposureStandard) -> Unit,
 ) {
     val reduced = motionReduced()
     val view = LocalView.current
@@ -442,6 +445,7 @@ fun ResultReveal(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        StandardToggle(selected = state.standard, onSelect = onStandard)
         SemicircleGauge(fraction = needle.value)
         val wordScale by animateFloatAsState(
             targetValue = if (showWord) 1f else 0.72f,
@@ -454,7 +458,7 @@ fun ResultReveal(
             label = "word-alpha",
         )
         Text(
-            text = zoneLabel(state.zone),
+            text = stringResource(zoneNameRes(state.zone)),
             color = zoneColor(state.zone),
             textAlign = TextAlign.Center,
             fontSize = 48.sp,
@@ -466,7 +470,11 @@ fun ResultReveal(
             },
         )
         Text(
-            text = formatFccSafeLimitLine(state.combinedPercent),
+            text = stringResource(
+                R.string.percent_of_safe_limit,
+                formatPlainPercent(state.combinedPercent),
+                stringResource(if (state.standard == ExposureStandard.INDIA_DOT) R.string.authority_india else R.string.authority_fcc),
+            ),
             style = MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -482,7 +490,7 @@ fun ResultReveal(
         AnimatedVisibility(visible = showActions, enter = fadeIn(tween(if (reduced) 0 else 280))) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 Button(onClick = onDetails, modifier = Modifier.fillMaxWidth()) {
-                    Text("See details")
+                    Text(stringResource(R.string.see_details), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 }
                 OutlinedButton(
                     onClick = onAgain,
@@ -510,12 +518,12 @@ private fun ReportToFccButton(state: DashboardState) {
                 containerColor = HighColor,
                 contentColor = Color.White,
             ),
-        ) { Text("Report to FCC") }
+        ) { Text(stringResource(if (state.standard == com.ikshana.vikiran.domain.ExposureStandard.INDIA_DOT) R.string.report_to_dot else R.string.report_to_fcc)) }
     } else {
         OutlinedButton(
             onClick = { open = true },
             modifier = Modifier.fillMaxWidth(),
-        ) { Text("Report to FCC") }
+        ) { Text(stringResource(if (state.standard == com.ikshana.vikiran.domain.ExposureStandard.INDIA_DOT) R.string.report_to_dot else R.string.report_to_fcc)) }
     }
     if (open) {
         FccReportSheet(state = state, onDismiss = { open = false })

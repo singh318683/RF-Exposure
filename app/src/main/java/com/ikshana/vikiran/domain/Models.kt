@@ -96,6 +96,7 @@ data class DashboardState(
     val manufacturer: String,
     val model: String,
     val updatedAtMillis: Long,
+    val standard: ExposureStandard = ExposureStandard.FCC,
 )
 
 object SourceEvaluation {
@@ -145,15 +146,19 @@ object ExposureAssembler {
         raw: RawScan,
         catalog: List<SarEntry>,
         custom: CustomSar?,
+        standard: ExposureStandard = ExposureStandard.FCC,
     ): DashboardState {
-        val outside = raw.sources.sumOf { it.referencePercent ?: 0.0 }
-        val cellular = raw.sources
+        val rated = raw.sources.map { source ->
+            source.copy(referencePercent = percentFor(source, standard))
+        }
+        val outside = rated.sumOf { it.referencePercent ?: 0.0 }
+        val cellular = rated
             .filter { it.category == SourceCategory.CELLULAR }
             .sumOf { it.referencePercent ?: 0.0 }
-        val wifi = raw.sources
+        val wifi = rated
             .filter { it.category == SourceCategory.WIFI }
             .sumOf { it.referencePercent ?: 0.0 }
-        val bluetooth = raw.sources
+        val bluetooth = rated
             .filter { it.category == SourceCategory.BLUETOOTH }
             .sumOf { it.referencePercent ?: 0.0 }
 
@@ -174,12 +179,20 @@ object ExposureAssembler {
             ownPhone = own,
             combinedPercent = combined,
             zone = ExposureMath.exposureZone(combined),
-            sources = raw.sources.sortedByDescending { it.referencePercent ?: 0.0 },
+            sources = rated.sortedByDescending { it.referencePercent ?: 0.0 },
             messages = raw.messages,
             manufacturer = raw.manufacturer,
             model = raw.model,
             updatedAtMillis = raw.timeMillis,
+            standard = standard,
         )
+    }
+
+    private fun percentFor(source: RfSource, standard: ExposureStandard): Double? {
+        val hz = source.frequencyHz ?: return null
+        val density = source.powerDensityWm2 ?: return null
+        val percent = ExposureMath.densityPercentOfLimit(density, hz, standard)
+        return if (percent.isNaN()) null else percent
     }
 
     private fun ownPhone(

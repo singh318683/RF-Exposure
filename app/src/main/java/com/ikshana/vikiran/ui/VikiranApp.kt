@@ -99,10 +99,10 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
                 title = {
                     Text(
                         text = when (route) {
-                            Routes.DETAILS -> "Details"
-                            Routes.HOW -> "How it's calculated"
-                            Routes.ABOUT -> "About"
-                            Routes.PERMISSIONS -> "Permissions"
+                            Routes.DETAILS -> stringResource(R.string.details)
+                            Routes.HOW -> stringResource(R.string.how_calculated)
+                            Routes.ABOUT -> stringResource(R.string.about)
+                            Routes.PERMISSIONS -> stringResource(R.string.permissions)
                             else -> stringResource(R.string.full_title)
                         },
                         maxLines = 2,
@@ -111,14 +111,15 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
                 navigationIcon = {
                     if (!atHome) {
                         IconButton(onClick = { nav.popBackStack() }) {
-                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
+                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back))
                         }
                     }
                 },
                 actions = {
+                    LanguageSwitch()
                     if (atHome && ui.welcomeKnown && !ui.showWelcome) {
                         IconButton(onClick = vm::showWelcomeAgain) {
-                            Icon(Icons.Rounded.Info, contentDescription = "What is this?")
+                            Icon(Icons.Rounded.Info, contentDescription = stringResource(R.string.what_is_this))
                         }
                     }
                 },
@@ -140,7 +141,7 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
                         visible = ui.readingPhase == ReadingPhase.READY,
                     )
                     if (ui.readingPhase == ReadingPhase.IDLE) {
-                        IdleHome(onGetReading = onGetReading)
+                        IdleHome(onGetReading = onGetReading, standard = ui.dashboard.standard)
                     } else {
                         ScrollPage {
                             DashboardScreen(
@@ -148,6 +149,7 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
                                 phase = ui.readingPhase,
                                 onGetReading = onGetReading,
                                 onDetails = { nav.navigate(Routes.DETAILS) },
+                                onStandard = vm::setStandard,
                             )
                         }
                     }
@@ -162,11 +164,12 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
                         onHow = { nav.navigate(Routes.HOW) },
                         onAbout = { nav.navigate(Routes.ABOUT) },
                         onPermissions = { nav.navigate(Routes.PERMISSIONS) },
+                        onStandard = vm::setStandard,
                     )
                 }
             }
-            composable(Routes.HOW) { ScrollPage { HowCalculatedScreen() } }
-            composable(Routes.ABOUT) { ScrollPage { AboutScreen() } }
+            composable(Routes.HOW) { ScrollPage { HowCalculatedScreen(ui.dashboard.standard) } }
+            composable(Routes.ABOUT) { ScrollPage { AboutScreen(ui.dashboard.standard) } }
             composable(Routes.PERMISSIONS) {
                 ScrollPage {
                     PermissionsScreen(
@@ -181,7 +184,7 @@ fun VikiranApp(vm: ExposureViewModel = viewModel()) {
         }
     }
         if (ui.showWelcome) {
-            WelcomeScreens(onFinished = vm::finishWelcome)
+            WelcomeScreens(standard = ui.dashboard.standard, onFinished = vm::finishWelcome)
         }
     }
 }

@@ -18,19 +18,23 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.ikshana.vikiran.R
 import com.ikshana.vikiran.domain.DashboardState
+import com.ikshana.vikiran.domain.ExposureStandard
 import com.ikshana.vikiran.domain.PhoneSarSource
+import com.ikshana.vikiran.domain.RadioActivity
 import com.ikshana.vikiran.domain.SourceCategory
+import com.ikshana.vikiran.ui.StandardToggle
 import com.ikshana.vikiran.ui.components.LimitsCard
 import com.ikshana.vikiran.ui.components.SourceRow
-import com.ikshana.vikiran.ui.format.activityTitle
 import com.ikshana.vikiran.ui.format.formatClock
-import com.ikshana.vikiran.ui.format.formatPercent
-import com.ikshana.vikiran.ui.format.formatPhoneFccComparison
 import com.ikshana.vikiran.ui.format.formatOfficialSar
-import com.ikshana.vikiran.ui.format.friendlyCategory
+import com.ikshana.vikiran.ui.format.formatPercent
+import com.ikshana.vikiran.ui.format.formatPlainPercent
+import com.ikshana.vikiran.ui.format.formatSar
 
 @Composable
 fun DetailsScreen(
@@ -40,50 +44,59 @@ fun DetailsScreen(
     onHow: () -> Unit,
     onAbout: () -> Unit,
     onPermissions: () -> Unit,
+    onStandard: (ExposureStandard) -> Unit,
 ) {
+    val india = state.standard == ExposureStandard.INDIA_DOT
+    val authority = stringResource(if (india) R.string.authority_india else R.string.authority_fcc)
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(R.string.standard_label), style = MaterialTheme.typography.titleMedium)
+        StandardToggle(selected = state.standard, onSelect = onStandard)
         Text(
-            "Updated ${formatClock(state.updatedAtMillis)}",
+            stringResource(R.string.updated_at, formatClock(state.updatedAtMillis)),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        LimitsCard(percent = state.combinedPercent)
+        LimitsCard(percent = state.combinedPercent, standard = state.standard)
         FriendlyCard(
-            title = "Wi-Fi nearby",
-            body = categoryLine(state, SourceCategory.WIFI, state.wifiPercent),
+            title = stringResource(R.string.wifi_nearby),
+            body = categoryLine(state, SourceCategory.WIFI, state.wifiPercent, authority),
         )
         FriendlyCard(
-            title = "Cell towers",
-            body = categoryLine(state, SourceCategory.CELLULAR, state.cellularPercent),
+            title = stringResource(R.string.cell_towers),
+            body = categoryLine(state, SourceCategory.CELLULAR, state.cellularPercent, authority),
         )
         FriendlyCard(
-            title = "Bluetooth nearby",
-            body = categoryLine(state, SourceCategory.BLUETOOTH, state.bluetoothPercent),
+            title = stringResource(R.string.bluetooth_nearby),
+            body = categoryLine(state, SourceCategory.BLUETOOTH, state.bluetoothPercent, authority),
         )
         FriendlyCard(
-            title = "Your phone",
-            body = phoneLine(state),
+            title = stringResource(R.string.your_phone),
+            body = phoneLine(state, authority),
         )
         state.messages.forEach { message ->
             Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Text("Numbers", style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.numbers), style = MaterialTheme.typography.titleLarge)
         Text(
-            "FCC limit = the maximum the US safety regulator allows for the general public.",
+            stringResource(if (india) R.string.india_limit_sentence else R.string.fcc_limit_sentence),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        Text(
+            stringResource(R.string.vs_limit, authority),
+            style = MaterialTheme.typography.titleMedium,
+        )
         if (state.sources.isEmpty()) {
-            Text("No nearby signals in the latest check.", style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.no_nearby_signals), style = MaterialTheme.typography.bodyLarge)
         } else {
             state.sources.forEach { source ->
-                SourceRow(source)
+                SourceRow(source, state.standard)
             }
         }
         PhoneNumbers(state, onSavePhone, onClearPhone)
-        TextButton(onClick = onHow) { Text("How it's calculated") }
-        TextButton(onClick = onPermissions) { Text("Permissions") }
-        TextButton(onClick = onAbout) { Text("About") }
+        TextButton(onClick = onHow) { Text(stringResource(R.string.how_calculated)) }
+        TextButton(onClick = onPermissions) { Text(stringResource(R.string.permissions)) }
+        TextButton(onClick = onAbout) { Text(stringResource(R.string.about)) }
     }
 }
 
@@ -101,24 +114,49 @@ private fun FriendlyCard(title: String, body: String) {
     }
 }
 
-private fun categoryLine(state: DashboardState, category: SourceCategory, percent: Double): String {
+@Composable
+private fun categoryLine(
+    state: DashboardState,
+    category: SourceCategory,
+    percent: Double,
+    authority: String,
+): String {
     val count = state.sources.count { it.category == category }
-    val name = friendlyCategory(category)
-    if (count == 0) return "None found right now."
-    val noun = if (count == 1) "signal" else "signals"
-    return "$count $noun. Together they are ${formatPercent(percent)} of the FCC limit."
+    if (count == 0) return stringResource(R.string.none_found)
+    val noun = stringResource(if (count == 1) R.string.signal_one else R.string.signal_many)
+    return stringResource(R.string.signals_together, count, noun, formatPercent(percent), authority)
 }
 
-private fun phoneLine(state: DashboardState): String {
+@Composable
+private fun phoneLine(state: DashboardState, authority: String): String {
     val phone = state.ownPhone
-    val share = "${formatPhoneFccComparison(phone.estimatedSarWkg, phone.percentOfLimit)} ${activityTitle(phone)}."
-    val which = if (phone.useHeadSar) "head" else "body"
+    val which = stringResource(if (phone.useHeadSar) R.string.uses_head else R.string.uses_body)
+    val activity = stringResource(
+        when (phone.activity) {
+            RadioActivity.IN_CALL -> R.string.on_a_call
+            RadioActivity.CELLULAR_DATA -> R.string.using_mobile_data
+            RadioActivity.WIFI -> R.string.on_wifi
+            RadioActivity.IDLE -> R.string.idle
+        },
+    )
+    val share = stringResource(
+        R.string.phone_share,
+        formatSar(phone.estimatedSarWkg),
+        authority,
+        formatPlainPercent(phone.percentOfLimit),
+        activity,
+    )
     val who = when (phone.sarSource) {
-        PhoneSarSource.CATALOG ->
-            "Found your phone's official rating automatically. Your phone: ${phone.marketingName} - official SAR ${formatOfficialSar(phone.sarHeadWkg)} (head) / ${formatOfficialSar(phone.sarBodyWkg)} (body), source: ${phone.sourceLabel}. This check uses the $which rating."
-        PhoneSarSource.USER -> "Using the numbers you saved. This check uses the $which rating."
-        PhoneSarSource.FCC_LIMIT_STAND_IN ->
-            "We couldn't find your model yet. This check uses the highest rating the FCC allows until you enter the numbers."
+        PhoneSarSource.CATALOG -> stringResource(
+            R.string.phone_found,
+            phone.marketingName.orEmpty(),
+            formatOfficialSar(phone.sarHeadWkg),
+            formatOfficialSar(phone.sarBodyWkg),
+            phone.sourceLabel,
+            which,
+        )
+        PhoneSarSource.USER -> stringResource(R.string.phone_saved, which)
+        PhoneSarSource.FCC_LIMIT_STAND_IN -> stringResource(R.string.phone_missing, authority)
     }
     val extra = phone.activityNote?.let { " $it" }.orEmpty()
     return "$who $share$extra"
@@ -140,17 +178,17 @@ private fun PhoneNumbers(
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     val missing = phone.sarSource == PhoneSarSource.FCC_LIMIT_STAND_IN
     Text(
-        if (missing) "Enter a rating yourself" else "Only if the automatic rating looks wrong",
+        stringResource(if (missing) R.string.enter_rating else R.string.rating_looks_wrong),
         style = MaterialTheme.typography.titleLarge,
     )
     if (missing) {
         Text(
-            "We couldn't find your model yet.",
+            stringResource(R.string.model_not_found),
             style = MaterialTheme.typography.bodyLarge,
         )
     }
     Text(
-        "Optional: dial *#07# and type the head and body numbers shown there, in W/kg.",
+        stringResource(R.string.manual_hint),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -161,8 +199,8 @@ private fun PhoneNumbers(
         value = head,
         onValueChange = { head = it },
         modifier = Modifier.fillMaxWidth(),
-        label = { Text("Head") },
-        suffix = { Text("W/kg") },
+        label = { Text(stringResource(R.string.head)) },
+        suffix = { Text(stringResource(R.string.unit_wkg)) },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         singleLine = true,
     )
@@ -170,18 +208,18 @@ private fun PhoneNumbers(
         value = body,
         onValueChange = { body = it },
         modifier = Modifier.fillMaxWidth(),
-        label = { Text("Body") },
-        suffix = { Text("W/kg") },
+        label = { Text(stringResource(R.string.body_label)) },
+        suffix = { Text(stringResource(R.string.unit_wkg)) },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         singleLine = true,
     )
     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     Button(onClick = { error = onSave(head, body) }, modifier = Modifier.fillMaxWidth()) {
-        Text("Save")
+        Text(stringResource(R.string.save))
     }
     if (phone.sarSource == PhoneSarSource.USER) {
         OutlinedButton(onClick = onClear, modifier = Modifier.fillMaxWidth()) {
-            Text("Use the built-in rating again")
+            Text(stringResource(R.string.use_builtin))
         }
     }
 }
