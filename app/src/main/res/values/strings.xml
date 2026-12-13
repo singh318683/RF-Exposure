@@ -158,4 +158,5 @@
     <string name="allow">Allow</string>
     <string name="app_settings">App settings</string>
     <string name="all_allowed">Everything Vikiran asked for is allowed.</string>
+    <string name="mostly_own_phone">Mostly from your own phone. That part is based on assumptions, not measured.</string>
 </resources>

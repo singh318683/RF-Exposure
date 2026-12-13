@@ -8,7 +8,6 @@ import com.ikshana.vikiran.domain.RfSource
 import com.ikshana.vikiran.domain.SourceCategory
 import com.ikshana.vikiran.domain.StandardChoice
 import com.ikshana.vikiran.ui.buildFccReport
-import com.ikshana.vikiran.ui.phoneReportLine
 import com.ikshana.vikiran.ui.sourceReportLine
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -88,12 +87,11 @@ class IndiaStandardTest {
             dateTime = "2026-12-13 09:00",
             zone = ExposureZone.HIGH,
             percent = 80.0,
-            sourceLines = listOf(line, phoneReportLine(0.8, ExposureStandard.INDIA_DOT)),
+            sourceLines = listOf(line),
             note = "",
             standard = ExposureStandard.INDIA_DOT,
         )
         assertTrue(text.contains("Zone: High (80% of the India DoT limit)"))
-        assertTrue(text.contains("Your phone: 0.80 W/kg vs India DoT limit 1.6 W/kg"))
         assertTrue(!text.contains("FCC limit"))
     }
 

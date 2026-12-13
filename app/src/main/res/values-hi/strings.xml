@@ -158,4 +158,5 @@
     <string name="allow">अनुमति दें</string>
     <string name="app_settings">ऐप सेटिंग</string>
     <string name="all_allowed">Vikiran ने जो माँगा था, वह सब मिल गया है।</string>
+    <string name="mostly_own_phone">ज़्यादातर हिस्सा आपके अपने फोन का है। यह हिस्सा अनुमानों पर आधारित है, मापा नहीं गया।</string>
 </resources>

@@ -33,13 +33,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import com.ikshana.vikiran.R
 import com.ikshana.vikiran.domain.DashboardState
+import com.ikshana.vikiran.domain.ExposureMath
 import com.ikshana.vikiran.domain.ExposureStandard
 import com.ikshana.vikiran.ui.DOT_EMF_PORTAL_URL
 import com.ikshana.vikiran.ui.DOT_NORMS_URL
 import com.ikshana.vikiran.ui.FCC_COMPLAINT_URL
 import com.ikshana.vikiran.ui.FCC_RF_SAFETY_URL
 import com.ikshana.vikiran.ui.buildFccReport
-import com.ikshana.vikiran.ui.phoneReportLine
 import com.ikshana.vikiran.ui.sourceReportLine
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -56,10 +56,9 @@ fun FccReportSheet(state: DashboardState, onDismiss: () -> Unit) {
     val india = state.standard == ExposureStandard.INDIA_DOT
     val report = buildFccReport(
         dateTime = dateTime,
-        zone = state.zone,
-        percent = state.combinedPercent,
-        sourceLines = state.sources.take(5).map { sourceReportLine(it, state.standard) } +
-            phoneReportLine(state.ownPhone.estimatedSarWkg, state.standard),
+        zone = ExposureMath.exposureZone(state.outsidePercent),
+        percent = state.outsidePercent,
+        sourceLines = state.sources.take(5).map { sourceReportLine(it, state.standard) },
         note = note,
         standard = state.standard,
     )

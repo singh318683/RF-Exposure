@@ -50,10 +50,12 @@ fun sourceReportLine(
     }
 }
 
-fun phoneReportLine(
-    sarWkg: Double,
-    standard: ExposureStandard = ExposureStandard.FCC,
-): String = "Your phone: ${formatSar(sarWkg)} vs ${standard.authorityName()} limit 1.6 W/kg"
+/**
+ * A report is about sources outside the phone, so only they can offer it.
+ * The phone's own share rests on assumed transmit power and duty cycle.
+ */
+fun shouldOfferReport(outsidePercent: Double): Boolean =
+    outsidePercent >= ExposureMath.ZONE_NORMAL_UNDER_PERCENT
 
 fun buildFccReport(
     dateTime: String,

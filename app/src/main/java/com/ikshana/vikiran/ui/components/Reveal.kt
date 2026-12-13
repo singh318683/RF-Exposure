@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.sp
 import com.ikshana.vikiran.R
 import com.ikshana.vikiran.domain.DashboardState
 import com.ikshana.vikiran.domain.ExposureZone
+import com.ikshana.vikiran.ui.shouldOfferReport
 import com.ikshana.vikiran.ui.theme.HighColor
 import com.ikshana.vikiran.domain.SourceCategory
 import com.ikshana.vikiran.domain.ExposureStandard
@@ -487,6 +488,16 @@ fun ResultReveal(
                 textAlign = TextAlign.Center,
             )
         }
+        val mostlyOwnPhone = state.zone != ExposureZone.NORMAL &&
+            state.ownPhone.percentOfLimit > state.outsidePercent
+        AnimatedVisibility(visible = showMessage && mostlyOwnPhone, enter = fadeIn(tween(if (reduced) 0 else 280))) {
+            Text(
+                text = stringResource(R.string.mostly_own_phone),
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         AnimatedVisibility(visible = showActions, enter = fadeIn(tween(if (reduced) 0 else 280))) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 Button(onClick = onDetails, modifier = Modifier.fillMaxWidth()) {
@@ -498,7 +509,7 @@ fun ResultReveal(
                 ) {
                     Text(stringResource(R.string.check_again))
                 }
-                if (state.zone != ExposureZone.NORMAL) {
+                if (shouldOfferReport(state.outsidePercent)) {
                     ReportToFccButton(state)
                 }
             }
@@ -509,7 +520,7 @@ fun ResultReveal(
 @Composable
 private fun ReportToFccButton(state: DashboardState) {
     var open by remember { mutableStateOf(false) }
-    val overLimit = state.combinedPercent > 100.0
+    val overLimit = state.outsidePercent > 100.0
     if (overLimit) {
         Button(
             onClick = { open = true },

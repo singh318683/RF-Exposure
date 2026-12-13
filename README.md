@@ -6,15 +6,15 @@ The launcher name is **Vikiran**. The full name is **Vikiran: EMF Body Exposure*
 
 Calculated from your phone's signals using the selected safety standard. Close, but not a lab-grade meter. Vikiran makes no health claim.
 
-The result screen has a Standard control: FCC (USA) or India (DoT). Until you pick one, the app follows the network country, then the SIM country, then the phone language: India uses DoT, every other country uses FCC. Outside signals are compared with that standard's power-density limit. The phone limit stays 1.6 W/kg over 1 g either way, labeled with the selected authority. India's tower limits are one-tenth of the ICNIRP 1998 general-public levels (DoT, from 1 September 2012): 0.2 W/m² from 10–400 MHz, f/2000 W/m² from 400–2000 MHz, and 1 W/m² from 2–300 GHz. A reading beyond Normal can be reported to the FCC, or, on the India standard, to DoT through Tarang Sanchar. The app language can be English or Hindi.
+The result screen has a Standard control: FCC (USA) or India (DoT). Until you pick one, the app follows the network country, then the SIM country, then the phone language: India uses DoT, every other country uses FCC. Outside signals are compared with that standard's power-density limit. The phone limit stays 1.6 W/kg over 1 g either way, labeled with the selected authority. India's tower limits are one-tenth of the ICNIRP 1998 general-public levels (DoT, from 1 September 2012): 0.2 W/m² from 10–400 MHz, f/2000 W/m² from 400–2000 MHz, and 1 W/m² from 2–300 GHz. When outside sources alone reach 10% of the limit, the reading can be reported to the FCC, or, on the India standard, to DoT through Tarang Sanchar. The app language can be English or Hindi.
 
-Package id: `com.ikshana.vikiran`. Version 1.0.0 (versionCode 1). Minimum Android 8.0 (API 26). Target and compile SDK 35. No ads, no analytics, and no network permission. Measurements are not uploaded.
+Package id: `com.ikshana.vikiran`. Version 1.0.0 (versionCode 1). Minimum Android 8.0 (API 26). Target and compile SDK 36. No ads, no analytics, and no network permission. Measurements are not uploaded.
 
 ## Open the project in Android Studio
 
-1. Install a current Android Studio on Windows, with Android SDK 35 (or newer). Android Studio’s bundled JDK works, including JDK 25. This project uses Gradle 9.6.0, Android Gradle Plugin 9.4.1, and Kotlin 2.5.0, which run on JDK 17, 21, or 25. App bytecode still targets Java 17.
+1. Install a current Android Studio on Windows, with Android SDK 36. Android Studio’s bundled JDK works, including JDK 25. This project uses Gradle 9.6.0, Android Gradle Plugin 9.4.1, and Kotlin 2.5.0, which run on JDK 17, 21, or 25. App bytecode still targets Java 17.
 2. Clone this repository and choose **File → Open**. Select the folder that contains `settings.gradle.kts`, not the `app` folder inside it.
-3. Wait for Gradle sync. If Android Studio asks to install SDK 35 or the matching build tools, accept.
+3. Wait for Gradle sync. If Android Studio asks to install SDK 36 or the matching build tools, accept.
 4. The run configuration is the `app` module.
 
 To build a debug APK from a terminal, in the project folder:
@@ -39,7 +39,7 @@ gradlew.bat testDebugUnitTest
 4. In Android Studio, choose the phone in the device menu and press **Run**.
 5. Keep location services on. Android will not return Wi-Fi scan results or cell-tower signal without them.
 6. Read the permission explanations in the app, then allow location, nearby devices, and phone. Denying one of them does not close the app. The screen says what it cannot measure. If Android stops showing the dialog, use **App settings** on that screen.
-7. Leave Vikiran in the foreground. The calculated reading refreshes every few seconds. Wi-Fi scans are throttled by Android to a handful per minute, so that list in Details moves more slowly than Bluetooth and cell readings. Nothing runs in the background.
+7. Leave Vikiran in the foreground. Each check scans for about 4 seconds, then stops. Tap **Check again** for a new reading. Wi-Fi scans are throttled by Android to a handful per minute, so that list in Details moves more slowly than Bluetooth and cell readings. Nothing runs in the background.
 
 Tablets without a cellular radio still include Wi-Fi and Bluetooth. The phone’s own cellular share stays at the idle or Wi-Fi level.
 
@@ -135,7 +135,7 @@ Normal is under 10%. Moderate is from 10% through 50%, inclusive. High is over 5
 The project is ready to open and run. Publishing still needs a few things only you can do:
 
 - Create an upload keystore and add a release signing config. Do not commit the keystore or the passwords. Debug builds are signed with the debug key, which Play will reject.
-- In Play Console, create the app with package name `com.ikshana.vikiran` and store title **Vikiran: EMF Body Exposure**. The launcher name on the phone stays Vikiran. Target API is already 35.
+- In Play Console, create the app with package name `com.ikshana.vikiran` and store title **Vikiran: EMF Body Exposure**. The launcher name on the phone stays Vikiran. Target API is 36.
 - Write a privacy policy and put its URL on the store listing. The location permission exists only so Android will return Wi-Fi and cell measurements. Vikiran does not store or transmit location. Say that plainly. Play also expects a Data safety form: no data collected off the device, location permission used but not collected.
 - Add screenshots, a short description, and a content rating. There are no ads.
 - The SAR table is not a certification file. It only includes models whose 1 g head and body figures were checked against a published grant or safety page.

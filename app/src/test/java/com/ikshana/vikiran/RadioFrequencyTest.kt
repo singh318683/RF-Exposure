@@ -39,6 +39,12 @@ class RadioFrequencyTest {
     }
 
     @Test
+    fun lteBands14And30_areMapped() {
+        assertEquals(763e6, RadioFrequency.lteDownlink(5330)!!.frequencyHz, 1.0)
+        assertEquals(2355e6, RadioFrequency.lteDownlink(9820)!!.frequencyHz, 1.0)
+    }
+
+    @Test
     fun wifiBandLabels() {
         assertEquals("2.4 GHz", RadioFrequency.wifiBandLabel(2437))
         assertEquals("5 GHz", RadioFrequency.wifiBandLabel(5180))
