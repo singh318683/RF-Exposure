@@ -1,0 +1,9 @@
+Vikiran: EMF Body Exposure
+Copyright Ikshana Solutions
+
+Outside-source calculations follow the isotropic-antenna method of ElectroSmart.
+ElectroSmart is Copyright (c) 2014-2022, Arnaud Legout, centre Inria de
+l'Université Côte d'Azur, and is licensed under the BSD 3-Clause License.
+https://github.com/arnaudlegout/electrosmart
+
+Vikiran reimplements that method. It does not include ElectroSmart source code.

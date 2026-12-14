@@ -1,0 +1,435 @@
+{
+  "disclaimer": "1 g SAR values checked against an FCC grant, an FCC SAR report, or the manufacturer's safety page. A model that is not listed is left unmatched. A saved manual rating replaces the row.",
+  "entries": [
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S25 Ultra",
+      "modelPrefixes": ["SM-S938U", "SM-S938U1"],
+      "sarHeadWkg": 1.26,
+      "sarBodyWkg": 0.64,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMS938U grant: highest reported head 1.26 W/kg, body-worn 0.64 W/kg. https://fccid.io/A3LSMS938U",
+      "note": "US models named on this grant. Other regional codes are not this row."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S24 Ultra",
+      "modelPrefixes": ["SM-S928U", "SM-S928U1"],
+      "sarHeadWkg": 1.26,
+      "sarBodyWkg": 0.62,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMS928U grant: highest reported head 1.26 W/kg, body-worn 0.62 W/kg. https://fccid.io/A3LSMS928U",
+      "note": "US models SM-S928U and SM-S928U1. Other regional codes are not this row."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S24+",
+      "modelPrefixes": ["SM-S926U", "SM-S926U1"],
+      "sarHeadWkg": 1.16,
+      "sarBodyWkg": 1.14,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMS926U, HCT report HCT-SR-2310-FC006-R2: highest 1g head 1.16 W/kg (LTE Band 38), highest 1g body-worn 1.14 W/kg (UMTS Band 4).",
+      "note": "US models SM-S926U and SM-S926U1."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S23 Ultra",
+      "modelPrefixes": ["SM-S918U", "SM-S918U1"],
+      "sarHeadWkg": 1.12,
+      "sarBodyWkg": 0.92,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMS918U grant: highest reported head 1.12 W/kg, body-worn 0.92 W/kg. https://fccid.io/A3LSMS918U",
+      "note": "US models named on this grant."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S23+",
+      "modelPrefixes": ["SM-S916U", "SM-S916U1"],
+      "sarHeadWkg": 0.95,
+      "sarBodyWkg": 1.04,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMS916U grant: highest reported head 0.95 W/kg, body-worn 1.04 W/kg. https://fccid.io/A3LSMS916U",
+      "note": "US models named on this grant."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S23",
+      "modelPrefixes": ["SM-S911U", "SM-S911U1"],
+      "sarHeadWkg": 0.95,
+      "sarBodyWkg": 0.88,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMS911U grant: highest reported head 0.95 W/kg, body-worn 0.88 W/kg. https://fccid.io/A3LSMS911U",
+      "note": "US models named on this grant."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S23 FE",
+      "modelPrefixes": ["SM-S711U", "SM-S711U1"],
+      "sarHeadWkg": 0.80,
+      "sarBodyWkg": 0.72,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMS711U grant: highest reported head 0.80 W/kg, body-worn 0.72 W/kg. https://fccid.io/A3LSMS711U",
+      "note": "US models named on this grant."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S22 Ultra",
+      "modelPrefixes": ["SM-S908U", "SM-S908U1"],
+      "sarHeadWkg": 1.18,
+      "sarBodyWkg": 0.98,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMS908U grant: highest reported head 1.18 W/kg, body-worn 0.98 W/kg. https://fccid.io/A3LSMS908U",
+      "note": "US models named on this grant."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S22+",
+      "modelPrefixes": ["SM-S906U", "SM-S906U1"],
+      "sarHeadWkg": 1.19,
+      "sarBodyWkg": 1.08,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMS906U grant: highest reported head 1.19 W/kg, body-worn 1.08 W/kg. https://fccid.io/A3LSMS906U",
+      "note": "US models named on this grant."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S22",
+      "modelPrefixes": ["SM-S901U", "SM-S901U1"],
+      "sarHeadWkg": 1.03,
+      "sarBodyWkg": 1.15,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMS901U grant: highest reported head 1.03 W/kg, body-worn 1.15 W/kg. https://fccid.io/A3LSMS901U",
+      "note": "US models SM-S901U and SM-S901U1. SM-S901B is not this row."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S21 Ultra",
+      "modelPrefixes": ["SM-G998U", "SM-G998U1"],
+      "sarHeadWkg": 0.89,
+      "sarBodyWkg": 1.02,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMG998U grant: highest reported head 0.89 W/kg, body-worn 1.02 W/kg. https://fccid.io/A3LSMG998U",
+      "note": "US models named on this grant."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S21+",
+      "modelPrefixes": ["SM-G996U", "SM-G996U1"],
+      "sarHeadWkg": 0.65,
+      "sarBodyWkg": 0.95,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMG996U grant: highest reported head 0.65 W/kg, body-worn 0.95 W/kg. https://fccid.io/A3LSMG996U",
+      "note": "US models named on this grant."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S20 Ultra",
+      "modelPrefixes": ["SM-G988U", "SM-G988U1", "SM-G988W"],
+      "sarHeadWkg": 0.78,
+      "sarBodyWkg": 0.95,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMG988U grant: highest reported head 0.78 W/kg, body-worn 0.95 W/kg. https://fccid.io/A3LSMG988U",
+      "note": "Models named on this grant."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S20",
+      "modelPrefixes": ["SM-G981U", "SM-G981U1", "SM-G981W", "SM-G981XU"],
+      "sarHeadWkg": 1.07,
+      "sarBodyWkg": 1.03,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMG981U grant: highest reported head 1.07 W/kg, body-worn 1.03 W/kg. https://fccid.io/A3LSMG981U",
+      "note": "Models named on this grant."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S10e",
+      "modelPrefixes": ["SM-G970U", "SM-G970W", "SM-G970XU"],
+      "sarHeadWkg": 0.68,
+      "sarBodyWkg": 0.92,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMG970U SAR report: highest 1g head 0.68 W/kg (Bluetooth), highest 1g body-worn 0.92 W/kg (UMTS 1750). https://fcc.report/FCC-ID/A3LSMG970U/4166353.pdf",
+      "note": "Models on this filing: SM-G970U, SM-G970U1, SM-G970W, SM-G970XU. SM-G970F is a different row."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy S10e",
+      "modelPrefixes": ["SM-G970F"],
+      "sarHeadWkg": 0.557,
+      "sarBodyWkg": 0.703,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMG970F SAR report for SM-G970F and SM-G970F/DS: highest 1g head 0.557 W/kg (U-NII), highest 1g body-worn 0.703 W/kg (cellular).",
+      "note": "International SM-G970F. The US SM-G970U row is separate."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy Note20 Ultra",
+      "modelPrefixes": ["SM-N986U", "SM-N986U1"],
+      "sarHeadWkg": 0.78,
+      "sarBodyWkg": 1.04,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMN986U grant: highest reported head 0.78 W/kg, body-worn 1.04 W/kg. https://fccid.io/A3LSMN986U",
+      "note": "US models named on this grant."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy A35 5G",
+      "modelPrefixes": ["SM-A356U", "SM-A356U1", "SM-S356V"],
+      "sarHeadWkg": 0.76,
+      "sarBodyWkg": 0.39,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMA356U grant: highest reported head 0.76 W/kg, body-worn 0.39 W/kg. https://fccid.io/A3LSMA356U",
+      "note": "US models named on this grant."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy A15 5G",
+      "modelPrefixes": ["SM-A156U", "SM-S156V"],
+      "sarHeadWkg": 0.56,
+      "sarBodyWkg": 0.65,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMA156U SAR report: highest 1g head 0.56 W/kg, highest 1g body-worn 0.65 W/kg. Models SM-A156U, SM-A156U1/DS, SM-S156V.",
+      "note": "The 4G Galaxy A15 (SM-A155) is not this row."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy Z Flip5",
+      "modelPrefixes": ["SM-F731U", "SM-F731U1"],
+      "sarHeadWkg": 1.16,
+      "sarBodyWkg": 0.43,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMF731U grant: highest reported head 1.16 W/kg, body-worn 0.43 W/kg. https://fccid.io/A3LSMF731U",
+      "note": "US models on this FCC ID."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy Z Flip4",
+      "modelPrefixes": ["SM-F721U", "SM-F721U1"],
+      "sarHeadWkg": 0.89,
+      "sarBodyWkg": 0.94,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMF721U grant: highest reported head 0.89 W/kg, body-worn 0.94 W/kg. https://fccid.io/A3LSMF721U",
+      "note": "US models named on this grant."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy Z Flip3",
+      "modelPrefixes": ["SM-F711U", "SM-F711U1"],
+      "sarHeadWkg": 1.05,
+      "sarBodyWkg": 1.08,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMF711U grant: highest reported head 1.05 W/kg, body-worn 1.08 W/kg. https://fccid.io/A3LSMF711U",
+      "note": "US models named on this grant."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy Z Fold4",
+      "modelPrefixes": ["SM-F936U", "SM-F936U1"],
+      "sarHeadWkg": 0.96,
+      "sarBodyWkg": 0.63,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMF936U grant: highest reported head 0.96 W/kg, body-worn 0.63 W/kg. https://fccid.io/A3LSMF936U",
+      "note": "US models named on this grant. Body-worn is the second figure, before the UMPC value."
+    },
+    {
+      "manufacturers": ["samsung"],
+      "marketingName": "Galaxy Z Fold3",
+      "modelPrefixes": ["SM-F926U", "SM-F926U1"],
+      "sarHeadWkg": 0.73,
+      "sarBodyWkg": 0.86,
+      "standard": "FCC 1g",
+      "source": "FCC ID A3LSMF926U grant: highest reported head 0.73 W/kg, body-worn 0.86 W/kg. https://fccid.io/A3LSMF926U",
+      "note": "US models named on this grant. Body-worn is the second figure, before the UMPC value."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 9 Pro Fold",
+      "modelPrefixes": ["Pixel 9 Pro Fold"],
+      "sarHeadWkg": 1.16,
+      "sarBodyWkg": 1.19,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: head 1.16 W/kg, body 1.19 W/kg at 0.5 cm (1.13 W/kg at 1.0 cm). https://support.google.com/pixelphone/answer/15090466",
+      "note": "Exact name match. Body figure is the higher published 1 g body value."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 9 Pro XL",
+      "modelPrefixes": ["Pixel 9 Pro XL"],
+      "sarHeadWkg": 0.92,
+      "sarBodyWkg": 0.99,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: head 0.92 W/kg, body 0.99 W/kg. https://support.google.com/pixelphone/answer/14958126",
+      "note": "Exact name match."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 9 Pro",
+      "modelPrefixes": ["Pixel 9 Pro"],
+      "sarHeadWkg": 1.13,
+      "sarBodyWkg": 0.99,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: head 1.13 W/kg, body 0.99 W/kg. https://support.google.com/pixelphone/answer/14958126",
+      "note": "Exact name match, so Pixel 9 Pro XL and Pixel 9 Pro Fold are different rows."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 9a",
+      "modelPrefixes": ["Pixel 9a"],
+      "sarHeadWkg": 1.19,
+      "sarBodyWkg": 0.99,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: head 1.19 W/kg, body 0.99 W/kg. https://support.google.com/pixelphone/answer/15475035",
+      "note": "Exact name match."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 9",
+      "modelPrefixes": ["Pixel 9"],
+      "sarHeadWkg": 0.87,
+      "sarBodyWkg": 0.99,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: head 0.87 W/kg, body 0.99 W/kg. https://support.google.com/pixelphone/answer/14958126",
+      "note": "Exact name match, so Pixel 9 Pro and Pixel 9a are different rows."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 8 Pro",
+      "modelPrefixes": ["Pixel 8 Pro"],
+      "sarHeadWkg": 1.12,
+      "sarBodyWkg": 1.02,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: head 1.12 W/kg, body 1.02 W/kg. https://support.google.com/pixelphone/answer/13662136",
+      "note": "Exact name match."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 8a",
+      "modelPrefixes": ["Pixel 8a"],
+      "sarHeadWkg": 1.11,
+      "sarBodyWkg": 0.99,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: G8HHN head 1.11 W/kg, GKV4X head 1.10 W/kg, body 0.99 W/kg for both. https://support.google.com/pixelphone/answer/14164796",
+      "note": "Exact name match. Head is the higher published 1 g value."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 8",
+      "modelPrefixes": ["Pixel 8"],
+      "sarHeadWkg": 1.10,
+      "sarBodyWkg": 0.99,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: head 1.10 W/kg, body 0.99 W/kg. https://support.google.com/pixelphone/answer/13662136",
+      "note": "Exact name match, so Pixel 8 Pro and Pixel 8a are different rows."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel Fold",
+      "modelPrefixes": ["Pixel Fold"],
+      "sarHeadWkg": 1.19,
+      "sarBodyWkg": 1.19,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: head 1.19 W/kg, body 1.19 W/kg. https://support.google.com/pixelphone/answer/13380503",
+      "note": "Exact name match. Pixel 9 Pro Fold is a different row."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 7 Pro",
+      "modelPrefixes": ["Pixel 7 Pro"],
+      "sarHeadWkg": 1.2,
+      "sarBodyWkg": 1.18,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: head 1.2 W/kg, body 1.18 W/kg. https://support.google.com/pixelphone/answer/12164747",
+      "note": "Exact name match."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 7a",
+      "modelPrefixes": ["Pixel 7a"],
+      "sarHeadWkg": 1.2,
+      "sarBodyWkg": 0.99,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: GWKK3 head 1.20 W/kg, G0DZQ head 1.19 W/kg, body 0.99 W/kg for both. https://support.google.com/pixelphone/answer/13014099",
+      "note": "Exact name match. Head is the higher published 1 g value."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 7",
+      "modelPrefixes": ["Pixel 7"],
+      "sarHeadWkg": 1.19,
+      "sarBodyWkg": 1.17,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: head 1.19 W/kg, body 1.17 W/kg. https://support.google.com/pixelphone/answer/12164747",
+      "note": "Exact name match, so Pixel 7 Pro and Pixel 7a are different rows."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 6 Pro",
+      "modelPrefixes": ["Pixel 6 Pro"],
+      "sarHeadWkg": 1.11,
+      "sarBodyWkg": 1.19,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: head 1.11 W/kg, body 1.19 W/kg. https://support.google.com/pixelphone/answer/10937646",
+      "note": "Exact name match."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 6a",
+      "modelPrefixes": ["Pixel 6a"],
+      "sarHeadWkg": 1.19,
+      "sarBodyWkg": 1.19,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: GB62Z head 1.19 W/kg, GX7AS head 1.18 W/kg, body 1.19 W/kg for both. https://support.google.com/pixelphone/answer/11542583",
+      "note": "Exact name match. Head is the higher published 1 g value."
+    },
+    {
+      "manufacturers": ["google"],
+      "marketingName": "Pixel 6",
+      "modelPrefixes": ["Pixel 6"],
+      "sarHeadWkg": 1.2,
+      "sarBodyWkg": 1.2,
+      "standard": "FCC 1g",
+      "source": "Google safety guide, 1.6 W/kg over 1 g: GB7N6/GR1YH head 1.20 W/kg and body 1.20 W/kg; G9S9B head 1.19 W/kg and body 1.20 W/kg. https://support.google.com/pixelphone/answer/10937646",
+      "note": "Exact name match. Head is the higher published 1 g value because the phone reports one model name."
+    },
+    {
+      "manufacturers": ["oneplus"],
+      "marketingName": "OnePlus 12",
+      "modelPrefixes": ["CPH2583", "OnePlus 12"],
+      "sarHeadWkg": 1.19,
+      "sarBodyWkg": 0.93,
+      "standard": "FCC 1g",
+      "source": "FCC ID 2ABZ2-AA550 grant for CPH2583: highest reported head 1.19 W/kg, body-worn 0.93 W/kg. https://fccid.io/2ABZ2-AA550",
+      "note": "The grant names CPH2583. OnePlus 12R is not this row."
+    },
+    {
+      "manufacturers": ["oneplus"],
+      "marketingName": "OnePlus 11",
+      "modelPrefixes": ["CPH2451", "OnePlus 11"],
+      "sarHeadWkg": 1.19,
+      "sarBodyWkg": 1.19,
+      "standard": "FCC 1g",
+      "source": "FCC ID 2ABZ2-AA515 grant for CPH2451: highest reported head 1.19 W/kg, body-worn 1.19 W/kg. https://fccid.io/2ABZ2-AA515",
+      "note": "Exact name match, so OnePlus 11R is not this row."
+    },
+    {
+      "manufacturers": ["nothing"],
+      "marketingName": "Nothing Phone (2)",
+      "modelPrefixes": ["A065"],
+      "sarHeadWkg": 1.19,
+      "sarBodyWkg": 1.03,
+      "standard": "FCC 1g",
+      "source": "FCC ID 2AZEQ-A065 SAR report for model A065: highest 1g head 1.19 W/kg (WCDMA IV), highest 1g body-worn 1.03 W/kg (NR n66).",
+      "note": "Model A065 on this filing."
+    },
+    {
+      "manufacturers": ["nothing"],
+      "marketingName": "Nothing A024",
+      "modelPrefixes": ["A024"],
+      "sarHeadWkg": 1.18,
+      "sarBodyWkg": 0.66,
+      "standard": "FCC 1g",
+      "source": "FCC ID 2AZEQ-A024 SAR report for model A024: highest 1g head 1.18 W/kg (LTE Band 41), highest 1g body-worn 0.66 W/kg (WCDMA Band II).",
+      "note": "The report names model A024 and does not give a separate marketing name."
+    }
+  ]
+}
